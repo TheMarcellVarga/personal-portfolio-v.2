@@ -22,7 +22,7 @@ test("Burnout case separates current source scope from historical Xbox capture w
 test("Burnout recorded native session screens work with a keyboard", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/burnout3-ios");
-  const settings = page.getByRole("button", { name: "iOS settings Build 9" });
+  const settings = page.getByRole("button", { name: "iOS settings", exact: true });
   // The shared reduced-motion provider replaces its Lenis wrapper after hydration.
   // Retry this idempotent keyboard selection if that remount detaches the target.
   await expect(async () => {
@@ -31,7 +31,7 @@ test("Burnout recorded native session screens work with a keyboard", async ({ pa
   }).toPass({ timeout: 10_000 });
   await expect(page.locator("#burnout-session-screen img")).toHaveAttribute("src", /xbox-settings-20261023/);
   await expect(page.locator("#burnout-session-screen")).toContainText("visibly disables enhanced display options");
-  const resume = page.getByRole("button", { name: "Resume game Build 9" });
+  const resume = page.getByRole("button", { name: "Resume game", exact: true });
   await resume.focus();
   await expect(resume).toBeFocused();
   await resume.press("Enter");

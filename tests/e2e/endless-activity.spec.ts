@@ -31,7 +31,7 @@ for (const width of [1440, 390, 320]) {
     await expect(disclosure).toContainText("5 November 2026");
     await expect(disclosure).toContainText("Seventeen unit tests and twelve UI tests");
     await expect(disclosure).toContainText("accessibility XXXL");
-    await expect(page.locator("#endless-refinements")).not.toContainText("pending");
+    await expect(page.getByText(/At the largest text size, metadata stacks/i)).toBeVisible();
     await disclosure.locator("summary").click();
     await expect(disclosure).not.toHaveAttribute("open");
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();

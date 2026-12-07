@@ -1,380 +1,192 @@
 import type { CaseStudyId } from "./projects";
 
+export const apertureDemoUrl = "https://ai-finance-two-bice.vercel.app/";
+
+export type SharedCaseStudyId = Extract<
+  CaseStudyId,
+  "first-revenue-game" | "threadscribe" | "catchscan" | "askcody" | "ess"
+>;
+
 export type CaseStudyVisual = {
   src: string;
   alt: string;
   caption: string;
-  fit?: "cover" | "contain";
-  presentation?: "landscape" | "phone";
-  wide?: boolean;
+  width: number;
+  height: number;
 };
 
-export type CaseStudyPageContent = {
-  demoUrl?: string;
-  demoLabel?: string;
-  heroImage?: string;
-  heroAlt?: string;
-  heroAspect?: "16/9" | "16/10";
-  heroScreens?: readonly {
-    src: string;
-    alt: string;
-  }[];
-  contextTitle: string;
-  contextBody: string;
-  processTitle?: string;
-  processBody?: string;
-  process?: readonly {
-    title: string;
-    body: string;
-  }[];
+type CaseStudyPageContent = {
+  lead: string;
+  hero: CaseStudyVisual;
+  galleryTitle: string;
   gallery: readonly CaseStudyVisual[];
+  demoUrl?: string;
+  tour?: {
+    src: string;
+    captions: string;
+    poster: string;
+    description: string;
+  };
+  implementation?: string;
 };
 
-export const caseStudyPages: Record<CaseStudyId, CaseStudyPageContent> = {
-  "burnout3-ios": {
-    heroImage: "/images/burnout3/xbox-hybrid-controls-20261023.webp",
-    heroAlt: "Xbox-based Burnout 3 running on iPhone with the actual faint hybrid steering and driving controls",
-    contextTitle: "A console racer, adapted for the way a phone is held.",
-    contextBody: "An initial PS2 port evolved into an Xbox-based iOS prototype. The current local source simplifies the launcher and keeps verified imports and four touch preferences. Gameplay and enhanced display choices are disabled by default; October captures document the earlier prototype.",
-    gallery: [
-      {
-        src: "/images/burnout3/xbox-hybrid-controls-20261023.webp",
-        alt: "Xbox-based build 10 race start with subtle action-labelled touch controls",
-        caption: "Historical iPhone capture · build 10 · 23 October 2026 · actual hybrid controls.",
-        fit: "contain",
-        wide: true,
-      },
-      {
-        src: "/images/burnout3/xbox-pause-menu-20261023.webp",
-        alt: "Original race pause menu with the injected IOS SETTINGS entry before Quit",
-        caption: "Historical build 9 · the game menu opens native iOS settings while preserving its existing actions.",
-        fit: "contain",
-      },
-      {
-        src: "/images/burnout3/xbox-settings-20261023.webp",
-        alt: "Native iOS settings with display preferences, control size and a Launcher action",
-        caption: "Historical build 9 · persistent native settings and a route back to the launcher.",
-        fit: "contain",
-      },
-      {
-        src: "/images/burnout3/xbox-resume-launcher-20261023.webp",
-        alt: "Native Burnout 3 launcher offering Resume game for the paused live session",
-        caption: "Historical build 9 · Resume game preserves the current session in memory.",
-        fit: "contain",
-      },
-    ],
-  },
-  aperture: {
-    demoUrl: "https://ai-finance-two-bice.vercel.app/",
-    demoLabel: "Visit web preview",
-    heroImage: "/images/ai-finance/aperture-home-2026.jpg",
-    heroAlt: "Aperture Financial Intelligence homepage introducing a calm private wealth research workspace",
-    contextTitle: "One financial picture before many tools.",
-    contextBody:
-      "Aperture connects market context, holdings, contribution-only goal scenarios, and learning through five primary destinations. The latest local pass removes competing UI and disables unavailable actions so a smaller product is easier to use and demonstrate.",
-    processTitle: "From feature expansion to a focused, working demo.",
-    processBody:
-      "The latest work simplified the product surface, restored the local services, and verified the core flows through Next.js, Go, and Postgres. External model calls stayed disabled.",
-    process: [
-      {
-        title: "Set the product boundary",
-        body: "I framed Aperture as financial organization, research, scenario planning, and education—not a broker, trading bot, or source of personalized advice. That decision shaped the language, data model, tools, and release criteria from the start.",
-      },
-      {
-        title: "Find the smallest coherent map",
-        body: "I consolidated the experience into Overview, Markets, Portfolio, Plan, and Learn. Research, risk, journals, and evaluations remain available where the decision calls for them instead of competing as equal navigation destinations.",
-      },
-      {
-        title: "Build authoritative boundaries",
-        body: "Next.js owns the product and AI experience while Go owns market normalization, calculations, ownership, rate limits, and audit behavior. The browser never receives raw provider, database, or model credentials.",
-      },
-      {
-        title: "Make evidence a product feature",
-        body: "The research path preserves page boundaries, retrieves owner-scoped passages, validates structured sections, and binds material claims to the active evidence run. Unsupported interpretation stays visible instead of receiving a decorative citation.",
-      },
-      {
-        title: "Verify the real runtime",
-        body: "I checked connected and empty states, disabled actions, provider-backed portfolio creation, goal calculations, document processing, and ownership isolation. A cold start also verified the API, web app, and persistent document worker.",
-      },
-    ],
-    gallery: [
-      {
-        src: "/images/ai-finance/aperture-markets.jpg",
-        alt: "Aperture cross-market monitor showing provider-backed market states, freshness, filters, and research controls",
-        caption: "Earlier Markets capture. The latest local version prioritizes this table and makes geography optional; displayed figures are historical.",
-        fit: "contain",
-        wide: true,
-      },
-      {
-        src: "/images/ai-finance/aperture-research.jpg",
-        alt: "Aperture private research room with a structured earnings-review prompt and source-first empty state",
-        caption: "Earlier research-room capture. The current local runtime was checked with a synthetic document upload, persistent processing, and cross-owner access denial.",
-        fit: "contain",
-        wide: true,
-      },
-      {
-        src: "/images/ai-finance/aperture-learn.jpg",
-        alt: "Aperture education workspace showing an evidence-led curriculum and account-scoped study record",
-        caption: "Learning progress rewards evidence, repeatable process, and review discipline—not profit, prediction, or risk-taking.",
-        fit: "contain",
-        wide: true,
-      },
-    ],
-  },
+export const caseStudyPages: Record<SharedCaseStudyId, CaseStudyPageContent> = {
   "first-revenue-game": {
+    lead: "One sales goal at a time. Builders submit proof, and an operator reviews it before unlocking the next milestone.",
     demoUrl: "https://gamified-business-development.vercel.app",
-    demoLabel: "Open public demo",
-    contextTitle: "One mission, then proof.",
-    contextBody:
-      "First Revenue Game turns a broad ambition into one commercially specific mission. Progress is earned through submitted evidence and an explicit review loop, so the interface stays accountable to what has actually happened.",
+    hero: {
+      src: "/images/first-revenue-game/member-dashboard.jpg",
+      alt: "First Revenue Game member workspace showing the active Warm Outreach mission",
+      caption: "One active mission with a due date, a fallback and a list of what counts as proof.",
+      width: 983,
+      height: 1000,
+    },
+    galleryTitle: "From submission to review",
     gallery: [
       {
         src: "/images/first-revenue-game/proof-pending.jpg",
         alt: "First Revenue Game member proof pending review state",
-        caption: "The pending state preserves exactly what the operator needs to review.",
+        caption: "Submitting proof locks the entry so the operator reviews the version the member sent.",
+        width: 983,
+        height: 1000,
       },
       {
         src: "/images/first-revenue-game/operator-review.jpg",
         alt: "First Revenue Game operator proof review queue",
-        caption: "Member evidence, outcome signal, notes, and supported unlocks stay together.",
+        caption: "The operator can request a revision with a note or approve the milestones the proof supports.",
+        width: 983,
+        height: 1000,
+      },
+      {
+        src: "/images/first-revenue-game/member-mobile.jpg",
+        alt: "First Revenue Game active mission on mobile",
+        caption: "The mobile workspace keeps the active mission and its proof requirements together.",
+        width: 390,
+        height: 844,
       },
       {
         src: "/images/first-revenue-game/operations.jpg",
-        alt: "First Revenue Game operations dashboard",
-        caption: "The release story closes on observable workflow health, not only a polished shell.",
+        alt: "First Revenue Game operations dashboard with workflow metrics",
+        caption: "Grafana tracks workflow metrics from the local integration stack.",
+        width: 983,
+        height: 1000,
       },
     ],
-  },
-  "wild-route": {
-    demoUrl: "https://ai-travel-planner-psi-five.vercel.app",
-    demoLabel: "Open public demo",
-    heroImage: "/images/wild-route/home-november-2026.jpg",
-    heroAlt: "Wild Route landing page introducing explainable adventure route planning",
-    heroAspect: "16/10",
-    contextTitle: "A calm interface for a dense decision.",
-    contextBody:
-      "Wild Route starts with the traveler's intent, then shows ranked routes on an interactive globe, app confidence, a demo-data label, and a route-specific Google Flights handoff. An ordered journey fallback keeps the local demo usable without WebGL.",
-    processTitle: "How intent becomes a route.",
-    processBody:
-      "I treated route generation as a product pipeline rather than a chat response. Each stage narrows uncertainty, preserves the planning boundary, and leaves the traveler with something they can inspect before continuing elsewhere.",
-    process: [
-      {
-        title: "Set an honest product boundary",
-        body: "I defined Wild Route as planning and decision support—not an agency or booking engine. Prices remain estimates, availability belongs to external providers, and the interface keeps freshness, confidence, and assumptions close to every recommendation.",
-      },
-      {
-        title: "Turn intent into a structured brief",
-        body: "The prompt is normalized into origin, trip length, route shape, stop limit, budget posture, travel wishes, and exclusions. Optional controls stay behind a disclosure; schema validation precedes route scoring.",
-      },
-      {
-        title: "Compose and rank complete routes",
-        body: "Deterministic logic evaluates direct, one-stop, and two-stop journeys, calculates round-trip legs and planning costs, then explains why each stop earned its place. Free-plan promotion limits remain enforced after scoring.",
-      },
-      {
-        title: "Design for fallbacks and handoff",
-        body: "Provider and media adapters can degrade to disclosed fixtures without breaking the route. Save, share, and booking handoff flows preserve ownership and privacy boundaries, then local verification covers accessibility, reduced motion, failure states, session isolation, and the demo golden path.",
-      },
-    ],
-    gallery: [
-      {
-        src: "/images/wild-route/compose-november-2026.jpg",
-        alt: "Wild Route route composer showing an open trip brief with optional preferences collapsed",
-        caption: "A plain-language brief becomes explicit origin, duration, route-shape, stop, budget, and wish constraints before composition.",
-      },
-      {
-        src: "/images/wild-route/planner-globe-november-2026.jpg",
-        alt: "Wild Route ranked planner showing the globe, route alternatives, demo data label, and Google Flights link",
-        caption: "The November 6 local planner brings the globe, ranked routes, and external search together; the public deployment remains an earlier release.",
-        wide: true,
-      },
-      {
-        src: "/images/wild-route/share-november-2026.jpg",
-        alt: "Wild Route published route preview with journey breakdown and planning estimate disclosures",
-        caption: "The published view shares a sanitized route snapshot while keeping costs, freshness, and external-provider boundaries explicit.",
-        wide: true,
-      },
-    ],
+    tour: {
+      src: "/images/first-revenue-game/walkthrough.mp4",
+      captions: "/images/first-revenue-game/walkthrough.vtt",
+      poster: "/images/first-revenue-game/member-dashboard.jpg",
+      description: "See the member mission and operator review in the recorded demo.",
+    },
+    implementation: "In the local Spring Boot stack, an approval writes the new workflow state and its event to Postgres in one transaction. The consumer deduplicates events by ID so retries don’t advance a milestone twice. The public demo runs in deterministic mode.",
   },
   threadscribe: {
-    contextTitle: "Keep the source close to the draft.",
-    contextBody:
-      "ThreadScribe treats raw speech, provider state, transformed output, retention, and recovery as first-class parts of the same product. The useful artifact is only trustworthy when the path that produced it remains inspectable.",
+    lead: "Turn a voice memo into a draft you can check against the timestamped transcript.",
+    hero: {
+      src: "/images/threadscribe/transformed-output.png",
+      alt: "ThreadScribe workspace showing the audio, timestamped transcript and transformed draft together",
+      caption: "The source and draft stay side by side. This capture uses a labeled sample transform.",
+      width: 983,
+      height: 1000,
+    },
+    galleryTitle: "Transcript, library and recovery",
     gallery: [
       {
         src: "/images/threadscribe/raw-transcript.png",
         alt: "ThreadScribe raw timestamped transcript view",
-        caption: "Timestamped source segments stay available beside the transformed work.",
+        caption: "The transcript keeps its timestamps so the draft can be checked against the source.",
+        width: 983,
+        height: 1000,
       },
       {
-        src: "/images/threadscribe/transformed-output.png",
-        alt: "ThreadScribe transformed transcript output",
-        caption: "The output is useful without pretending a sample transform is a live model result.",
+        src: "/images/threadscribe/local-library-export.png",
+        alt: "ThreadScribe local library and export controls on mobile",
+        caption: "Saved sessions can be reopened from the local SQLite library and exported as JSON.",
+        width: 390,
+        height: 844,
       },
       {
         src: "/images/threadscribe/worker-failure.png",
         alt: "ThreadScribe recoverable worker failure state",
-        caption: "Failure preserves prior work and gives the user a clear recovery path.",
+        caption: "When the local speech worker is unavailable, the audio preview stays available for retry.",
+        width: 390,
+        height: 844,
       },
     ],
-  },
-  focusin: {
-    heroImage: "/images/focusin/focusin-loop-hero.webp",
-    heroAlt: "Focusin moving from a focus interval into an active micro-break",
-    contextTitle: "A small reset that knows when to get out of the way.",
-    contextBody:
-      "Focusin turns a focus deadline into one state-aware micro-break. The product keeps the loop local, optional, and resilient across sleep, relaunch, permission changes, and the imperfect timing of desktop work.",
-    process: [
-      {
-        title: "Find the smallest useful loop",
-        body: "I reduced the product to one repeatable transition: focus, notice the deadline, take one suitable reset, and return. Accounts, streaks, task management, and remote content stayed outside version one.",
-      },
-      {
-        title: "Model time as durable state",
-        body: "The interaction was mapped as a date-derived state machine before visual polish. Persisted deadlines let the app reconcile honestly after sleep, relaunch, delayed timers, and clock changes.",
-      },
-      {
-        title: "Make recommendations inspectable",
-        body: "A reviewed 21-activity catalog and ordered fallback policy separate hard safety preferences from softer state, duration, and novelty matching—without remote generation.",
-      },
-      {
-        title: "Prove the uncomfortable states",
-        body: "The November pass removed duplicate controls and beta-only UI, locked selectors during active breaks, and added Start Focus recovery when no activity is available. Native view smoke checks and 58 deterministic tests support the local build; signed integrations remain a release gate.",
-      },
-    ],
-    gallery: [
-      {
-        src: "/images/focusin/break-sequence.webp",
-        alt: "Focusin macOS micro-break recommendation",
-        caption: "Historical September UI showing the transition from break due to an active reset; the November app removes duplicate status and progress displays.",
-      },
-      {
-        src: "/images/focusin/settings-and-resilience.webp",
-        alt: "Focusin activity and system settings showing local preferences and recovery",
-        caption: "Historical July Settings. The current app has three tabs, while launch at login is disabled in local builds.",
-        wide: true,
-      },
-    ],
-  },
-  "endless-activity": {
-    heroScreens: [
-      {
-        src: "/images/endless-activity/detail-november-2026.png",
-        alt: "Endless Activity activity detail sheet with steps and safety guidance",
-      },
-      {
-        src: "/images/endless-activity/discover-november-2026.png",
-        alt: "Endless Activity Discover deck with a realistic activity and visible save and skip controls",
-      },
-      {
-        src: "/images/endless-activity/preferences-november-2026.png",
-        alt: "Endless Activity native preference controls for practical activity constraints",
-      },
-    ],
-    contextTitle: "A quick choice for the moment between plans.",
-    contextBody:
-      "Endless Activity opens directly into a tactile, local-first deck. Save, skip, filtering, and recovery are visible as part of the same interaction, while deterministic ranking keeps the recommendation understandable and private.",
-    processTitle: "From restraint to a dependable loop.",
-    processBody:
-      "The work moved from a deliberately narrow product promise to deterministic architecture, inclusive interaction, and verified recovery states.",
-    process: [
-      {
-        title: "Protect the smallest useful loop",
-        body: "I reduced the product to one immediate suggestion, save, skip, practical filters, and a durable Saved list. Accounts, location, live events, booking, and generated content stayed outside version one.",
-      },
-      {
-        title: "Make the catalog deterministic",
-        body: "I defined a 50-activity schema, validation rules, pure eligibility filters, transparent preference boosts, and seeded ordering so the deck could vary without becoming opaque or difficult to test.",
-      },
-      {
-        title: "Prototype the gesture as a system",
-        body: "The swipe interaction was built with threshold and velocity commits, spring-back cancellation, visible Save and Skip controls, haptics, named VoiceOver actions, and Reduce Motion behavior.",
-      },
-      {
-        title: "Finish the recovery paths",
-        body: "I treated exhausted decks, filter conflicts, saved removal, destructive reset, relaunch persistence, large text, and dark appearance as part of the core experience rather than cleanup work.",
-      },
-    ],
-    gallery: [
-      {
-        src: "/images/endless-activity/discover-november-2026.png",
-        alt: "Endless Activity Discover activity deck",
-        caption: "The app opens on one concrete activity with visible alternatives to the swipe gesture.",
-        presentation: "phone",
-      },
-      {
-        src: "/images/endless-activity/detail-november-2026.png",
-        alt: "Endless Activity activity detail view",
-        caption: "The native detail sheet adds materials, steps, and safety guidance only when needed.",
-        presentation: "phone",
-      },
-      {
-        src: "/images/endless-activity/saved-november-2026.png",
-        alt: "Endless Activity saved activity collection",
-        caption: "Saved activities remain a useful return path instead of disappearing into a feed.",
-        presentation: "phone",
-      },
-      {
-        src: "/images/endless-activity/preferences-november-2026.png",
-        alt: "Endless Activity preference controls",
-        caption: "Practical filters shape the deck without turning first launch into onboarding.",
-        presentation: "phone",
-      },
-    ],
+    tour: {
+      src: "/images/threadscribe/threadscribe-demo.mp4",
+      captions: "/images/threadscribe/threadscribe-demo.vtt",
+      poster: "/images/threadscribe/transformed-output.png",
+      description: "See a sample transform, a local export, and what happens when the speech worker fails.",
+    },
+    implementation: "The workspace labels sample, local and cloud processing. External calls are off by default. The walkthrough uses sample transforms, with a separate local Whisper check recorded below.",
   },
   catchscan: {
-    contextTitle: "Make monitoring signals easier to act on.",
-    contextBody:
-      "CatchScan is an early product UX study in turning copyright monitoring into a repeatable review workflow. The visual system gives dense ownership signals a clearer hierarchy and keeps the next action close to the evidence.",
+    lead: "A copyright-monitoring concept for reviewing matches and deciding what to do with each one.",
+    hero: {
+      src: "/images/legacy/CS-Images/Figure13.png",
+      alt: "CatchScan wireframes for dashboard states, content grids and dialogs",
+      caption: "Wireframes map the dashboard, content views and dialogs before visual styling.",
+      width: 1162,
+      height: 1269,
+    },
+    galleryTitle: "How the review flow fits together",
     gallery: [
       {
         src: "/images/legacy/CS-Images/Figure11.png",
-        alt: "CatchScan copyright monitoring interface",
-        caption: "The review workflow separates monitoring detail from the action that follows it.",
-      },
-      {
-        src: "/images/legacy/CS-Images/Figure13.png",
-        alt: "CatchScan copyright monitoring dashboard detail",
-        caption: "Reusable interface patterns keep high-volume product states consistent.",
+        alt: "CatchScan flowchart for the copyright monitoring concept",
+        caption: "The flowchart maps entry points, review branches and their next actions.",
+        width: 1721,
+        height: 1278,
       },
     ],
   },
   askcody: {
-    contextTitle: "A complex workplace system with a simpler path through it.",
-    contextBody:
-      "AskCody explores how desk booking, room availability, and workplace resources can feel native inside Microsoft Teams. The system is organized around what people need to decide, not around the complexity of the underlying inventory.",
+    lead: "A Microsoft Teams concept for finding an available desk or room and booking it.",
+    hero: {
+      src: "/images/legacy/AC-Images/Figure11.png",
+      alt: "AskCody diagram mapping workplace navigation and resource decisions",
+      caption: "The navigation flow connects workplace resources and availability to booking actions.",
+      width: 1789,
+      height: 663,
+    },
+    galleryTitle: "Early home-screen sketch",
     gallery: [
       {
-        src: "/images/legacy/AC-Images/Figure11.png",
-        alt: "AskCody workplace management interface",
-        caption: "Resource availability and the next booking action share the same view.",
-      },
-      {
         src: "/images/legacy/AC-Images/Figure14.jpg",
-        alt: "AskCody Microsoft Teams workplace management detail",
-        caption: "Fluent UI patterns help the concept sit naturally inside an enterprise product environment.",
+        alt: "Hand-drawn AskCody home-screen sketch with layout notes",
+        caption: "The annotated sketch works through the layout before applying Fluent UI patterns.",
+        width: 944,
+        height: 708,
       },
     ],
   },
   ess: {
-    contextTitle: "Information architecture as a confidence system.",
-    contextBody:
-      "European Study Solution needed more than a polished landing page. It needed a readable information platform that could help students compare services, universities, costs, and practical next steps while building trust over time.",
+    lead: "A website for American students comparing European universities, application support and costs.",
+    hero: {
+      src: "/images/legacy/ESS-Images/Picture 13.2.png",
+      alt: "European Study Solution website showing three service tiers and customer reviews",
+      caption: "Three service tiers put costs and included support side by side.",
+      width: 596,
+      height: 574,
+    },
+    galleryTitle: "Mobile layout and search metadata",
     gallery: [
       {
-        src: "/images/legacy/ESS-Images/Picture 13.2.png",
-        alt: "European Study Solution final website direction",
-        caption: "The final direction brings research, client feedback, and content structure together.",
-      },
-      {
         src: "/images/legacy/ESS-Images/Picture 14.2.png",
-        alt: "European Study Solution responsive website prototype",
-        caption: "Responsive prototypes preserve the same information hierarchy on smaller screens.",
+        alt: "European Study Solution mobile page with stacked content and calls to action",
+        caption: "The long mobile layout keeps service information readable in a single column.",
+        width: 428,
+        height: 1836,
       },
       {
         src: "/images/legacy/ESS-Images/Picture 15.png",
-        alt: "European Study Solution SEO and website detail",
-        caption: "Implementation and SEO were treated as part of the product, not postscript work.",
+        alt: "Source excerpt showing the page title and description metadata",
+        caption: "The implemented page includes a search title and description.",
+        width: 1363,
+        height: 171,
       },
     ],
+    implementation: "I used five-second and think-aloud checks to assess first impressions and whether students knew where to go next.",
   },
 };

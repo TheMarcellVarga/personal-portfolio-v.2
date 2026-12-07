@@ -1,424 +1,140 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
-import { caseStudyPages, type CaseStudyVisual } from "../data/case-study-pages";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { caseStudyPages, type CaseStudyVisual, type SharedCaseStudyId } from "../data/case-study-pages";
 import { caseStudies } from "../data/case-studies";
-import { projects, type CaseStudyId } from "../data/projects";
-import { useClientReducedMotion } from "../hooks/useClientReducedMotion";
+import { projects } from "../data/projects";
 import { OtherWorks } from "./OtherWorks";
 import { PortfolioShell } from "./PortfolioShell";
 import { PageIntro } from "./PageIntro";
-import { SectionLabel } from "./SectionLabel";
 
-type CaseStudyPageProps = {
-  caseStudyId: CaseStudyId;
-};
-
-export default function CaseStudyPage({ caseStudyId }: CaseStudyPageProps) {
-  const [project, record, content] = [
-    projects.find((item) => item.caseStudyId === caseStudyId),
-    caseStudies[caseStudyId],
-    caseStudyPages[caseStudyId],
-  ];
-  const shouldReduceMotion = useClientReducedMotion();
-
-  if (!project || !record || !content) return null;
+export default function CaseStudyPage({ caseStudyId }: { caseStudyId: SharedCaseStudyId }) {
+  const project = projects.find((item) => item.caseStudyId === caseStudyId)!;
+  const record = caseStudies[caseStudyId];
+  const content = caseStudyPages[caseStudyId];
+  const { tour } = content;
+  const archived = project.portfolioPlacement === "archive";
 
   return (
-    <PortfolioShell className="case-study-page" activeSection="Work" backLink={{ href: "/#work", label: "Back to work" }}>
+    <PortfolioShell className="case-study-page aperture-case" activeSection="Work" backLink={{ href: "/#work", label: "Back to work" }}>
       <main id="main-content" className="portfolio-main page-gutter">
-        <div className="mx-auto w-full max-w-7xl">
-          <section>
-            <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(19rem,0.8fr)] lg:items-end lg:gap-16">
-              <Reveal reduceMotion={shouldReduceMotion}>
-                <PageIntro
-                  eyebrow="Project / Case study"
-                  title={project.titleAccent ? (
-                    <>
-                      {project.title.split(project.titleAccent)[0]}
-                      <span className="title-accent">{project.titleAccent}</span>
-                      {project.title.split(project.titleAccent)[1]}
-                    </>
-                  ) : project.title}
-                  description={project.subTitle}
-                />
-                <p className="mt-4 max-w-[62ch] text-base leading-7 text-custom-blue/72">
-                  {project.description}
-                </p>
-              </Reveal>
-
-              <Reveal
-                reduceMotion={shouldReduceMotion}
-                delay={0.08}
-                className="lg:pb-1"
-              >
-                <div className="border-y border-custom-blue/10">
-                  <IndexMetaRow label="Year" value={project.date} />
-                  <IndexMetaRow
-                    label="Experience"
-                    value={project.status}
-                    dataCaseStudyStatus={caseStudyId}
-                  />
-                  <IndexMetaRow label="Category" value={project.category} />
-                </div>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="font-label rounded-full bg-white/62 px-2.5 py-1.5 text-[0.54rem] font-medium uppercase tracking-[0.15em] text-custom-blue/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.66)]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-
-                {content.demoUrl && (
-                  <Link
-                    href={content.demoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="portfolio-button mt-7"
-                  >
-                    {content.demoLabel ?? "Open project"}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                )}
-              </Reveal>
+        <div className="portfolio-container">
+          <section aria-label="Project introduction">
+            <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+              <PageIntro
+                eyebrow="Project / Case study"
+                title={project.titleAccent ? (
+                  <>
+                    {project.title.split(project.titleAccent)[0]}
+                    <span className="title-accent">{project.titleAccent}</span>
+                    {project.title.split(project.titleAccent)[1]}
+                  </>
+                ) : project.title}
+                description={content.lead}
+              />
+              <Capture visual={content.hero} hero />
+            </div>
+            <dl className="aperture-meta">
+              <div className="max-w-lg"><dt>My role</dt><dd>{record.role}</dd></div>
+              <div><dt>Year</dt><dd>{project.date}</dd></div>
+              <div><dt>Status</dt><dd data-case-study-status={caseStudyId}>{project.status}</dd></div>
+            </dl>
+            <div className="flex flex-wrap gap-3">
+              {content.demoUrl && (
+                <Link href={content.demoUrl} target="_blank" rel="noreferrer" className="portfolio-button">
+                  Open public demo <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+              )}
+              {tour && <a href="#walkthrough" className="portfolio-button portfolio-button-secondary">Watch the walkthrough</a>}
             </div>
           </section>
 
-          <Reveal reduceMotion={shouldReduceMotion} delay={0.14} className="mt-12 sm:mt-16">
-            {content.heroScreens ? (
-              <MobileProductHero screens={content.heroScreens} />
-            ) : (
-              <figure
-                className={`glass-panel relative overflow-hidden rounded-[1.65rem] bg-custom-blue p-2.5 shadow-[0_28px_90px_rgba(17,27,40,0.11)] sm:rounded-[2rem] sm:p-3 ${
-                  content.heroAspect === "16/10" ? "aspect-[16/10]" : "aspect-[16/9]"
-                }`}
-              >
-                <div className="relative h-full overflow-hidden rounded-[1.15rem] bg-[#071726] sm:rounded-[1.45rem]">
-                  <Image
-                    src={content.heroImage ?? project.image}
-                    alt={content.heroAlt ?? `${project.title} interface preview`}
-                    fill
-                    priority
-                    sizes="(max-width: 767px) 100vw, (max-width: 1279px) 90vw, 1200px"
-                    className="object-cover"
-                  />
-                </div>
-              </figure>
-            )}
-          </Reveal>
+          <section className="portfolio-section" data-case-study-evidence={caseStudyId}>
+            <h2 className="section-heading mb-8">{content.galleryTitle}</h2>
+            <div className="grid items-start gap-8 md:grid-cols-2">
+              {content.gallery.map((visual) => <Capture key={visual.src} visual={visual} />)}
+            </div>
+          </section>
 
-          <section className="portfolio-section">
-            <div className="mb-10 max-w-5xl space-y-6">
-              <div className="max-w-2xl">
-                <SectionLabel index="Context" label="The work" />
-                <h2 className="section-heading">
-                  {content.contextTitle}
-                </h2>
+          {tour && (
+            <section id="walkthrough" className="grid items-center gap-6 pb-[var(--section-space)] lg:grid-cols-[0.75fr_1.25fr] lg:gap-12">
+              <div>
+                <h2 className="section-heading">Recorded walkthrough</h2>
+                <p className="mt-4 max-w-[42ch] leading-7 text-custom-blue/75">{tour.description}</p>
               </div>
-              <p className="max-w-[62ch] text-base leading-7 text-custom-blue/72">
-                {content.contextBody}
-              </p>
-            </div>
-
-            <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              <IndexCard index="01" title="The problem" body={record.problem} />
-              <IndexCard index="02" title="The user" body={record.user} />
-              <IndexCard index="03" title="My role" body={record.role} />
-            </div>
-          </section>
-
-          <section
-            data-case-study-evidence={caseStudyId}
-            className="pb-[var(--section-space)]"
-          >
-            <div className="mb-8 max-w-3xl">
-              <SectionLabel index="Proof" label="Decisions" />
-              <h2 className="section-heading">
-                The choices that made the product hold together.
-              </h2>
-            </div>
-
-            <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {record.decisions.slice(0, 4).map((decision, index) => (
-                <IndexCard
-                  key={decision}
-                  index={`0${index + 1}`}
-                  title={decision.split(" ").slice(0, 4).join(" ")}
-                  body={decision}
-                />
-              ))}
-            </div>
-          </section>
-
-          {content.process && (
-            <section className="pb-[var(--section-space)]">
-              <div className="grid gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-16">
-                <div className="max-w-xl lg:sticky lg:top-28 lg:self-start">
-                  <SectionLabel index="Process" label="How it took shape" />
-                  <h2 className="section-heading">
-                    {content.processTitle ?? "Small on the surface. Deliberate underneath."}
-                  </h2>
-                  <p className="mt-6 max-w-[62ch] text-[0.98rem] leading-7 text-custom-blue/65">
-                    {content.processBody ??
-                      "The process moved from product restraint to runtime truth, then through content safety and hostile-state verification."}
-                  </p>
-                </div>
-
-                <ol className="border-t border-custom-blue/12">
-                  {content.process.map((step, index) => (
-                    <ProcessStep
-                      key={step.title}
-                      index={index + 1}
-                      title={step.title}
-                      body={step.body}
-                    />
-                  ))}
-                </ol>
-              </div>
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster={tour.poster}
+                width={1920}
+                height={1080}
+                aria-label={`${project.title} recorded walkthrough`}
+                className="aspect-video w-full rounded-[var(--panel-radius)] bg-custom-blue object-contain"
+              >
+                <source src={tour.src} type="video/mp4" />
+                <track kind="captions" src={tour.captions} srcLang="en" label="English" default />
+                <a href={tour.src}>Download the walkthrough</a>
+              </video>
             </section>
           )}
 
           <section className="pb-[var(--section-space)]">
-            <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-              <div className="max-w-3xl">
-                <SectionLabel index="Screens" label="Selected work" />
-                <h2 className="section-heading">
-                  The interface, in context.
-                </h2>
-              </div>
-              <ArrowRight className="hidden h-6 w-6 text-custom-blue/40 sm:block" />
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              {content.gallery.map((visual, index) => (
-                <VisualCard key={visual.src} visual={visual} index={index} />
-              ))}
-            </div>
-          </section>
-
-          <section className="pb-[var(--section-space)]">
-            <div className="dark-panel p-7 sm:p-10 lg:p-12">
-              <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-                <div>
-                  <SectionLabel index="Release" label="Proof and boundaries" tone="light" />
-                  <h2 className="section-heading max-w-[14ch] text-white">
-                    What the build makes visible.
-                  </h2>
-                </div>
-
-                <div className="grid gap-8 sm:grid-cols-2">
-                  <DarkList title="Verification" items={record.verification} />
-                  <DarkList title="Limitations" items={record.limitations} />
-                </div>
-              </div>
+            <div className="dark-panel aperture-engineering">
+              <h2 className="section-heading text-white">{archived ? "Project scope" : "Implementation and testing"}</h2>
+              {(content.implementation || archived) && (
+                <p className="aperture-engineering-lead">{content.implementation ?? record.limitations[0]}</p>
+              )}
+              {!archived && (
+                <details className="aperture-evidence-details">
+                  <summary>Test results and demo limits<ChevronDown size={18} aria-hidden="true" /></summary>
+                  <div className="aperture-evidence-expanded">
+                    <EvidenceList title="Verification" items={record.verification} />
+                    <EvidenceList title="Limitations" items={record.limitations} />
+                  </div>
+                </details>
+              )}
+              {archived && content.implementation && <p className="aperture-engineering-lead">{record.limitations[0]}</p>}
             </div>
           </section>
 
           <OtherWorks currentProjectTitle={project.title} />
         </div>
       </main>
-
     </PortfolioShell>
   );
 }
 
-function Reveal({
-  children,
-  className = "",
-  delay = 0,
-  reduceMotion,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-  reduceMotion: boolean;
-}) {
+function Capture({ visual, hero = false }: { visual: CaseStudyVisual; hero?: boolean }) {
   return (
-    <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-function IndexMetaRow({
-  label,
-  value,
-  dataCaseStudyStatus,
-}: {
-  label: string;
-  value: string;
-  dataCaseStudyStatus?: CaseStudyId;
-}) {
-  return (
-    <div className="grid gap-1 border-b border-custom-blue/8 py-3 last:border-b-0 sm:min-h-14 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-center sm:gap-4 sm:py-0">
-      <span className="font-label text-[0.58rem] font-medium uppercase tracking-[0.18em] text-custom-blue/70">
-        {label}
-      </span>
-      <span
-        data-case-study-status={dataCaseStudyStatus}
-        className="text-sm leading-5 text-custom-blue/82"
+    <figure>
+      <a
+        href={visual.src}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Open full-size image: ${visual.alt} (opens in a new tab)`}
+        className="case-image-link flex min-w-0 items-center justify-center rounded-[var(--panel-radius)] bg-custom-blue/5 p-3 sm:p-5"
       >
-        {value}
-      </span>
-    </div>
-  );
-}
-
-function IndexCard({
-  index,
-  title,
-  body,
-}: {
-  index: string;
-  title: string;
-  body: string;
-}) {
-  return (
-    <article className="glass-panel relative flex min-h-[11rem] flex-col overflow-hidden rounded-[1.65rem] bg-white/65 p-5 shadow-[0_12px_40px_rgba(11,17,26,0.04)] sm:rounded-[2rem]">
-      <div className="mb-7 flex items-start justify-between gap-3">
-        <span className="font-label rounded-full bg-white/62 px-2.5 py-1.5 text-[0.54rem] font-medium uppercase tracking-[0.15em] text-custom-blue/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.66)]">
-          {index}
-        </span>
-        <ArrowUpRight className="h-4 w-4 text-custom-blue/35" />
-      </div>
-      <h3 className="max-w-[17ch] font-display text-[1.18rem] font-medium leading-[1.04] tracking-[-0.02em] text-custom-blue sm:text-[1.32rem]">
-        {title}
-      </h3>
-      <p className="mt-3 text-[0.78rem] leading-[1.6] text-custom-blue/70">{body}</p>
-    </article>
-  );
-}
-
-function VisualCard({ visual, index }: { visual: CaseStudyVisual; index: number }) {
-  if (visual.presentation === "phone") {
-    return (
-      <figure className="group overflow-hidden rounded-[1.65rem] bg-[#071726] p-3 shadow-[0_22px_64px_rgba(17,27,40,0.12)] sm:rounded-[2rem] sm:p-4">
-        <div className="flex min-h-[34rem] items-center justify-center overflow-hidden rounded-[1.15rem] bg-[radial-gradient(circle_at_50%_15%,rgba(255,91,82,0.18),transparent_32%),linear-gradient(155deg,#182738_0%,#09121c_72%)] px-6 py-10 sm:min-h-[44rem] sm:rounded-[1.45rem] sm:px-10">
-          <Image
-            src={visual.src}
-            alt={visual.alt}
-            width={1170}
-            height={2532}
-            sizes="(max-width: 639px) 76vw, (max-width: 1279px) 38vw, 430px"
-            className="h-auto w-full max-w-[20rem] rounded-[2.2rem] shadow-[0_26px_72px_rgba(0,0,0,0.34)] ring-1 ring-white/14 transition-transform duration-700 ease-out group-hover:scale-[1.015] sm:max-w-[22rem]"
-          />
-        </div>
-        <figcaption className="px-1 pb-1 pt-4 text-[0.75rem] leading-6 text-white/68">
-          {visual.caption}
-        </figcaption>
-      </figure>
-    );
-  }
-
-  return (
-    <figure
-      className={`group overflow-hidden rounded-[1.65rem] bg-custom-blue p-2.5 shadow-[0_22px_64px_rgba(17,27,40,0.12)] sm:rounded-[2rem] sm:p-3 ${
-        (index === 0 && visual.fit !== "contain") || visual.wide ? "sm:col-span-2" : ""
-      }`}
-    >
-      <div className="overflow-hidden rounded-[1.15rem] bg-[#071726] sm:rounded-[1.45rem]">
-        <div className="relative aspect-[16/10]">
-          <Image
-            src={visual.src}
-            alt={visual.alt}
-            fill
-            sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 580px"
-            className={`${visual.fit === "contain" ? "object-contain p-4" : "object-cover"} transition-transform duration-700 ease-out group-hover:scale-[1.02]`}
-          />
-        </div>
-      </div>
-      <figcaption className="px-1 pb-1 pt-4 text-[0.75rem] leading-6 text-white/68">
-        {visual.caption}
-      </figcaption>
+        <Image
+          src={visual.src}
+          alt={visual.alt}
+          width={visual.width}
+          height={visual.height}
+          preload={hero}
+          sizes={hero ? "(max-width: 1023px) 85vw, 540px" : "(max-width: 767px) 85vw, 570px"}
+          className="h-auto max-h-[30rem] w-auto max-w-full rounded-lg object-contain"
+        />
+      </a>
+      <figcaption>{visual.caption}</figcaption>
     </figure>
   );
 }
 
-function MobileProductHero({
-  screens,
-}: {
-  screens: readonly { src: string; alt: string }[];
-}) {
-  return (
-    <figure className="relative overflow-hidden rounded-[1.65rem] bg-[#071726] px-4 pb-0 pt-10 shadow-[0_34px_110px_rgba(5,16,32,0.2)] sm:rounded-[2.5rem] sm:px-8 sm:pt-14 lg:px-14 lg:pt-16">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_8%,rgba(255,91,82,0.28),transparent_28%),radial-gradient(circle_at_16%_80%,rgba(76,207,255,0.16),transparent_24%)]" />
-      <div className="relative mx-auto flex min-h-[36rem] max-w-5xl items-end justify-center sm:min-h-[42rem] lg:min-h-[46rem]">
-        {screens.slice(0, 3).map((screen, index) => (
-          <div
-            key={screen.src}
-            className={`absolute bottom-0 w-[15.5rem] overflow-hidden rounded-t-[2rem] bg-black p-[0.42rem] shadow-[0_30px_90px_rgba(0,0,0,0.42)] ring-1 ring-white/14 transition-transform duration-700 ease-out hover:scale-[1.01] sm:w-[18rem] lg:w-[20rem] ${
-              index === 0
-                ? "hidden -translate-x-[82%] translate-y-12 -rotate-[4deg] sm:block"
-                : index === 1
-                  ? "z-10"
-                  : "hidden translate-x-[82%] translate-y-12 rotate-[4deg] sm:block"
-            }`}
-          >
-            <Image
-              src={screen.src}
-              alt={screen.alt}
-              width={1170}
-              height={2532}
-              priority={index === 1}
-              sizes="(max-width: 639px) 70vw, (max-width: 1023px) 34vw, 320px"
-              className="h-auto w-full rounded-t-[1.62rem]"
-            />
-          </div>
-        ))}
-      </div>
-    </figure>
-  );
-}
-
-function DarkList({ title, items }: { title: string; items: readonly string[] }) {
+function EvidenceList({ title, items }: { title: string; items: readonly string[] }) {
   return (
     <div>
-      <h3 className="font-label text-[0.64rem] font-medium uppercase tracking-[0.2em] text-custom-teal">
-        {title}
-      </h3>
-      <ul className="mt-4 space-y-3 text-base leading-7 text-white/75">
-        {items.map((item) => (
-          <li key={item} className="border-t border-white/10 pt-3 first:border-t-0 first:pt-0">
-            {item}
-          </li>
-        ))}
-      </ul>
+      <h3 className="text-white">{title}</h3>
+      <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
     </div>
-  );
-}
-
-function ProcessStep({
-  index,
-  title,
-  body,
-}: {
-  index: number;
-  title: string;
-  body: string;
-}) {
-  return (
-    <li className="grid gap-3 border-b border-custom-blue/12 py-7 sm:grid-cols-[4rem_minmax(0,0.72fr)_minmax(0,1.28fr)] sm:gap-6 sm:py-8">
-      <span className="font-label text-[0.62rem] font-medium tracking-[0.18em] text-custom-blue/70">
-        {String(index).padStart(2, "0")}
-      </span>
-      <h3 className="max-w-[18ch] font-display text-[1.3rem] font-medium leading-[1.08] tracking-[-0.02em] text-custom-blue">
-        {title}
-      </h3>
-      <p className="max-w-[62ch] text-base leading-7 text-custom-blue/72">{body}</p>
-    </li>
   );
 }

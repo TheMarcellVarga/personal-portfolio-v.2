@@ -2,14 +2,11 @@
 .case :global(.page-title) { max-width: none; }
 .heroCapture { margin: 2rem auto 0; }
 .heroCapture img { width: 100%; height: auto; border-radius: var(--panel-radius); }
-.controllerCapture { margin-bottom: 2rem; }
-.controllerCapture img { width: 100%; height: auto; border-radius: 1rem; }
 .interaction { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
 .decisions { margin: 0; }
 .decisions li { padding: 1.5rem 0; border-top: 1px solid var(--page-border); }
 .decisions li:first-child { padding-top: 0; border-top: none; }
 .decisions p { margin-top: .75rem; color: var(--case-muted); line-height: 1.75; max-width: 60ch; }
-.buildLabel { opacity: .85; font-size: .75rem; }
 .preset { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; gap: 2.5rem; }
 .raceFrame { overflow: hidden; border-radius: var(--panel-radius); background: var(--panel-background); }
 .raceFrame img { width: 100%; height: auto; }
@@ -34,7 +31,5 @@
   .presetCopy { padding-top: .75rem; }
 }
 
-.evolutionCopy p { color: var(--case-muted); line-height: 1.8; max-width: 65ch; }
-.evolutionCopy p + p { margin-top: 1.25rem; }
 .measurement td { padding-right: .5rem; white-space: nowrap; }
 .measurement tbody tr { border-top: 1px solid var(--page-border); }

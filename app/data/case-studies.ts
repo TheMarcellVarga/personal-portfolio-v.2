@@ -75,7 +75,7 @@ export const caseStudies: Record<CaseStudyRecord["id"], CaseStudyRecord> = {
   },
   "first-revenue-game": {
     id: "first-revenue-game",
-    role: "Independent product direction, UX/UI, Next.js shell and BFF, Java/Spring domain workflow, event reliability, observability, testing, and release evidence",
+    role: "Product design, Next.js frontend and Spring Boot workflow",
     problem:
       "Help solo builders move one monetizable skill toward first revenue without rewarding planning theater, while ensuring that progression changes only when submitted proof supports it.",
     user: "Solo builders pursuing a first paid outcome, and operators responsible for reviewing commercial evidence and unlocking supported progression.",
@@ -124,7 +124,7 @@ export const caseStudies: Record<CaseStudyRecord["id"], CaseStudyRecord> = {
   },
   threadscribe: {
     id: "threadscribe",
-    role: "Independent product direction, UX/UI, Next.js implementation, local persistence, AI evaluation, privacy review, accessibility, and release evidence",
+    role: "Product design, Next.js implementation and transcript evaluation",
     problem:
       "Turn private speech into useful written artifacts without hiding where processing happens, replacing source material silently, or presenting sample output as live-model intelligence.",
     user: "Solo builders who record implementation notes, bug reports, planning thoughts, and short voice memos that need to become durable, searchable work.",
@@ -194,7 +194,7 @@ export const caseStudies: Record<CaseStudyRecord["id"], CaseStudyRecord> = {
   },
   catchscan: {
     id: "catchscan",
-    role: "Product UX, interface direction, design system work, Tailwind CSS, Atomic Design, and dashboard frontend",
+    role: "Dashboard UX, design system and Tailwind CSS",
     problem:
       "Help creators review copyright monitoring signals through a calmer, more structured workflow instead of making a dense dashboard the starting point.",
     user: "Creators and rights teams who need to understand ownership signals, review matches, and decide what to do next.",
@@ -216,7 +216,7 @@ export const caseStudies: Record<CaseStudyRecord["id"], CaseStudyRecord> = {
   },
   askcody: {
     id: "askcody",
-    role: "Enterprise UX, React and TypeScript interface work, Fluent UI patterns, information architecture, and responsive product design",
+    role: "Booking UX, Fluent UI and React/TypeScript",
     problem:
       "Make desk booking, room availability, and workplace resources easier to find and act on inside Microsoft Teams without overwhelming enterprise users.",
     user: "People planning where and how to work, alongside workplace operators managing rooms, desks, and shared resources.",
@@ -238,7 +238,7 @@ export const caseStudies: Record<CaseStudyRecord["id"], CaseStudyRecord> = {
   },
   ess: {
     id: "ess",
-    role: "UX/UI direction, information architecture, responsive web design, content strategy, usability testing, implementation, and SEO",
+    role: "Information architecture, website design, implementation and usability testing",
     problem:
       "Give American students a clearer way to understand European study options, application support, pricing, partner universities, and the practical reality of moving abroad.",
     user: "American students aged 18 and older who are exploring study abroad and need trustworthy information before they commit to a new path.",

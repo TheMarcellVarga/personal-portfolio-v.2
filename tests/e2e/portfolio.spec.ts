@@ -446,9 +446,9 @@ test("Aperture case study connects product screens to current implementation evi
   await expect(page.getByRole("heading", { name: "Aperture Financial Intelligence" })).toBeVisible();
   const stages = page.getByRole("group", { name: "Product walkthrough stages" });
   for (const [label, title, alt] of [
-    ["Markets", "Find what deserves a closer look.", "Aperture cross-market monitor"],
-    ["Portfolio", "Understand what you own.", "Aperture portfolio illustration"],
-    ["Learn", "Reward the research habit.", "Aperture education workspace"],
+    ["Markets", "Put data freshness beside the price.", "Aperture cross-market monitor"],
+    ["Portfolio", "Distinguish an empty portfolio from an outage.", "Aperture portfolio illustration"],
+    ["Learn", "Track what you’ve studied.", "Aperture education workspace"],
   ]) {
     const button = stages.getByRole("button", { name: new RegExp(label) });
     await button.click();
@@ -456,14 +456,12 @@ test("Aperture case study connects product screens to current implementation evi
     await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
     await expect(page.locator("#aperture-screen img")).toHaveAttribute("alt", new RegExp(alt));
   }
-  await expect(page.getByRole("heading", { name: "A smaller product. A stronger demo." })).toBeVisible();
   await expect(page.getByText("20 focused checks passed", { exact: true })).toBeVisible();
-  await expect(page.getByText(/Upgrades, account-wide export, email alerts, and the older risk-report action are disabled/)).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Carry the context into mobile." })).toHaveCount(0);
   const disclosure = page.locator(".aperture-evidence-details");
   await disclosure.locator("summary").click();
   await expect(page.getByText(/without crossing into trade execution or personal advice/i)).toBeVisible();
   await expect(page.getByText(/External model calls remain disabled by default/)).toBeVisible();
+  await expect(page.getByText(/Paid subscriptions, account-wide export, email alerts/)).toBeVisible();
   await disclosure.locator("summary").click();
   await expect(disclosure).not.toHaveAttribute("open");
 });
@@ -472,22 +470,22 @@ test("First Revenue Game connects product judgment to reliable backend evidence"
   await page.goto("/first-revenue-game");
 
   await expect(page.getByRole("heading", { name: "First Revenue Game", exact: true })).toBeVisible();
-  await expect(page.getByText(/Forty-one Vitest tests and 36 passing Playwright checks/i)).toBeVisible();
-  await expect(page.getByText("One mission, then proof.")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Verification", exact: true })).toBeVisible();
-  await expect(page.getByText(/production end-user identity/i)).toBeVisible();
   await expect(page.getByAltText("First Revenue Game member proof pending review state")).toBeVisible();
+  await expect(page.getByLabel("First Revenue Game recorded walkthrough").locator("track")).toHaveAttribute("src", /walkthrough\.vtt$/);
+  await expect(page.getByText(/one transaction/i)).toBeVisible();
+  await page.getByText("Test results and demo limits", { exact: true }).click();
+  await expect(page.getByText(/Forty-one Vitest tests and 36 passing Playwright checks/i)).toBeVisible();
+  await expect(page.getByText(/production end-user identity/i)).toBeVisible();
 });
 
 test("Wild Route case study connects the journey to inspectable evidence", async ({ page }) => {
   await page.goto("/wild-route");
   await expect(page.getByRole("heading", { name: "Wild Route", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Start with a wish." })).toBeVisible();
+  await expect(page.getByAltText(/Wild Route composer with the Singapore travel brief/i)).toBeVisible();
   await expect(page.getByAltText(/Wild Route ranked planner showing a round-trip route on the interactive globe/i)).toBeVisible();
   await expect(page.getByRole("link", { name: /open public demo/i })).toHaveAttribute("href", "https://ai-travel-planner-psi-five.vercel.app");
-  await expect(page.getByText(/The screens show the local November refresh/i)).toBeVisible();
-  await expect(page.locator('img[src*="home-november-2026"]')).toBeVisible();
-  await expect(page.getByText(/If WebGL is unavailable, an ordered journey view/i)).toBeVisible();
+  await expect(page.getByText(/The public demo is an earlier release/i)).toBeVisible();
+  await expect(page.getByText(/An ordered journey view is available if WebGL fails/i)).toBeVisible();
   await expect(page.getByText(/selected route opens in Google Flights with its stops filled in/i)).toBeVisible();
   const disclosure = page.locator("details").filter({ hasText: "Explore verification and current limits" });
   await expect(disclosure).not.toHaveAttribute("open");
@@ -507,31 +505,24 @@ test("ThreadScribe case study shows trustworthy AI interaction evidence", async 
   await page.goto("/threadscribe");
 
   await expect(page.getByRole("heading", { name: "ThreadScribe Studio" })).toBeVisible();
-  await expect(page.getByText(/45 of 45 deterministic checks/i)).toBeVisible();
-  await expect(page.getByText("Keep the source close to the draft.")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Verification", exact: true })).toBeVisible();
-  await expect(page.getByText(/public walkthrough uses deterministic sample transforms/i)).toBeVisible();
   await expect(page.getByAltText("ThreadScribe raw timestamped transcript view")).toBeVisible();
+  await expect(page.getByAltText("ThreadScribe recoverable worker failure state")).toBeVisible();
+  await expect(page.getByLabel("ThreadScribe Studio recorded walkthrough").locator("track")).toHaveAttribute("src", /threadscribe-demo\.vtt$/);
+  await page.getByText("Test results and demo limits", { exact: true }).click();
+  await expect(page.getByText(/45 of 45 deterministic checks/i)).toBeVisible();
+  await expect(page.getByText(/public walkthrough uses deterministic sample transforms/i)).toBeVisible();
 });
 
 test("Focusin case study connects native product judgment to verified engineering", async ({ page }) => {
   await page.goto("/focusin");
 
   await expect(page.getByRole("heading", { name: "Focusin", exact: true })).toBeVisible();
-  await expect(page.getByText(/Fifty-four deterministic tests/i)).toBeVisible();
-  await expect(page.getByText("A small reset that knows when to get out of the way.")).toBeVisible();
+  await expect(page.getByText("58 deterministic tests passed", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Verification", exact: true })).toBeVisible();
-  await expect(page.getByText(/no signed archive, installable external beta/i)).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: "Small on the surface. Deliberate underneath." }),
-  ).toBeVisible();
-  await expect(
-    page.getByAltText("Focusin moving from a focus interval into an active micro-break"),
-  ).toBeVisible();
-  await expect(page.getByAltText("Focusin macOS micro-break recommendation")).toBeVisible();
-  await expect(
-    page.getByAltText("Focusin activity and system settings showing local preferences and recovery"),
-  ).toBeVisible();
+  await expect(page.getByAltText(/Focusin’s native popover moving from a focus interval/i)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "November interface changes" })).toBeVisible();
+  await page.getByText("Verification evidence and release boundaries", { exact: true }).click();
+  await expect(page.getByText(/No signed release candidate, installable external beta/i)).toBeVisible();
 });
 
 test("Endless Activity case study presents native product craft with honest scope", async ({ page }) => {
