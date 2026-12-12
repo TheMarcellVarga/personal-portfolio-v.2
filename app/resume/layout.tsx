@@ -3,7 +3,7 @@ import { siteName } from "../seo";
 
 const title = "Resume";
 const description =
-  "Resume for Marcell Varga, a Singapore-based UX and frontend engineer working across product UX, design systems, React, Next.js, and AI-aware workflows.";
+  "Resume for Marcell Varga, a Singapore-based UX and frontend engineer working across interaction design, React, TypeScript and accessible interfaces.";
 
 export const metadata: Metadata = {
   title,

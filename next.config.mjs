@@ -17,6 +17,7 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig = {
+  devIndicators: false,
   experimental: {
     globalNotFound: true,
   },

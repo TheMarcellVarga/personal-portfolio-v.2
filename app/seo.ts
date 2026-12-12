@@ -9,9 +9,9 @@ export const profileImage = "/images/cinematic-profile-pic-sg.webp";
 export const shareImage = "/images/cinematic-profile-pic-sg.webp";
 
 export const siteDescription =
-  "Official portfolio of Marcell Varga, a Singapore-based UX and frontend engineer using React and TypeScript to turn complex products and AI workflows into clear, resilient interfaces.";
+  "Marcell Varga, UX & Frontend Engineer in Singapore. Explore independent projects in financial research, travel planning and native apps for Mac and iPhone.";
 
-export const lastUpdated = "2026-09-20";
+export const lastUpdated = "2026-12-12";
 export const alternatePersonNames = [
   "Varga Marcell",
   "TheMarcellVarga",
@@ -59,10 +59,6 @@ export const structuredData = {
         addressLocality: location,
         addressCountry: "SG",
       },
-      worksFor: {
-        "@type": "Organization",
-        name: "AXON Networks",
-      },
       alumniOf: {
         "@type": "CollegeOrUniversity",
         name: "University College of Northern Denmark",
@@ -75,12 +71,13 @@ export const structuredData = {
         "React",
         "Next.js",
         "TypeScript",
-        "AI product workflows",
+        "SwiftUI",
+        "Data visualisation",
       ],
       sameAs: personSameAs,
       mainEntityOfPage: `${siteUrl}/`,
       disambiguatingDescription:
-        "Marcell Varga, also searchable as Varga Marcell in Hungarian name order, is a Singapore-based UX and frontend engineer working on clear product interfaces with React and TypeScript.",
+        "Hungarian UX and frontend engineer based in Singapore, with prior experience in Denmark.",
     },
     {
       "@type": "WebSite",
@@ -149,7 +146,7 @@ export const structuredData = {
       "@id": `${siteUrl}/#selected-work`,
       name: "Selected work by Marcell Varga",
       description:
-        "Portfolio case studies by Marcell Varga across AI product UX, frontend engineering, design systems, and complex product interfaces.",
+        "Independent financial research tools, travel planning software and native apps by Marcell Varga.",
       itemListElement: selectedWorks.map((work, index) => ({
         "@type": "ListItem",
         position: index + 1,

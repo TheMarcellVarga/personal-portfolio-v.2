@@ -1,0 +1,212 @@
+.list {
+  position: relative;
+  --gutter: clamp(2.35rem, 4vw, 3.8rem);
+  overflow-anchor: none;
+}
+.row {
+  width: 45%;
+  scroll-margin-block: 6rem 1rem;
+  border-bottom: 1px solid rgb(17 27 40 / 16%);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.row:first-child {
+  border-top: 1px solid rgb(17 27 40 / 16%);
+}
+.list[data-collapsed="true"] .row {
+  width: 100%;
+}
+.toggle {
+  display: grid;
+  width: 100%;
+  grid-template-columns: var(--gutter) 1fr auto;
+  align-items: center;
+  padding-block: clamp(0.95rem, 1.5vw, 1.35rem);
+  color: var(--color-custom-blue);
+  text-align: left;
+  font-size: clamp(1.6rem, 2.55vw, 2.45rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  cursor: pointer;
+  transition: color 0.24s;
+}
+.index {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.toggle:hover,
+.toggle[aria-expanded="true"],
+.footer button:hover,
+.footer a:hover,
+.archive a:hover {
+  color: var(--title-accent);
+}
+.toggle svg,
+.footer button svg {
+  transition: transform 0.35s;
+}
+.toggle svg {
+  width: 21px;
+  margin-left: 0.65rem;
+}
+.toggle[aria-expanded="true"] svg,
+.footer button[aria-expanded="true"] svg {
+  transform: rotate(45deg);
+}
+.details {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.details[aria-hidden="false"] {
+  grid-template-rows: 1fr;
+}
+.details > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.copy {
+  padding: 0 1.5rem 1rem var(--gutter);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.details[aria-hidden="false"] .copy {
+  opacity: 1;
+  transition: opacity 0.32s 0.09s;
+}
+.copy p {
+  max-width: 39ch;
+  line-height: 1.58;
+  color: #4e5965;
+  text-wrap: pretty;
+}
+.copy em {
+  font-style: normal;
+}
+.copy a,
+.footer a,
+.footer button,
+.archive a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.copy a {
+  margin-top: 0.45rem;
+}
+.copy a svg {
+  transition: transform 0.25s;
+}
+.copy a:hover svg {
+  transform: translate(3px, -3px);
+}
+.footer,
+.archive {
+  width: 45%;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.list[data-collapsed="true"] ~ :is(.footer, .archive) {
+  width: 100%;
+}
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.6rem;
+  color: #4e5965;
+}
+.archive a {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(17 27 40 / 14%);
+}
+.stage {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 52%;
+  pointer-events: none;
+  animation: appear 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  width: 68%;
+  height: 6%;
+  bottom: 6%;
+  left: 16%;
+  border-radius: 50%;
+  background: #18152140;
+  filter: blur(16px);
+}
+.stage canvas,
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.poster {
+  inset: 12% 9%;
+  width: auto;
+  height: auto;
+  filter: drop-shadow(0 16px 20px #08111e24);
+}
+.stage[data-renderer="three"] .poster,
+.stage[data-renderer="image"] canvas {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-renderer="image"] .poster {
+    animation: appear 0.25s 0.35s both;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 800px) {
+  .row,
+  .footer,
+  .archive {
+    width: 100%;
+  }
+  .preview {
+    position: relative;
+    height: clamp(165px, 58vw, 300px);
+    margin-bottom: 0.85rem;
+  }
+  .stage {
+    width: 100%;
+  }
+  .copy {
+    padding-right: 0.5rem;
+  }
+  .copy p {
+    font-size: 0.94rem;
+  }
+  .toggle {
+    font-size: clamp(1.3rem, 6vw, 1.9rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .list *,
+  .footer,
+  .archive,
+  .footer * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

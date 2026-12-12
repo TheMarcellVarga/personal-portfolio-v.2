@@ -57,9 +57,9 @@ export default function ApertureCaseStudy() {
           <section id="aperture-product" aria-label="Project introduction and product screens" data-case-study-evidence="aperture">
             <PageIntro
               className="aperture-introduction"
-              eyebrow="Project / Case study"
+              eyebrow="Independent project / Case study"
               title={<>Aperture Financial <span className="title-accent">Intelligence</span></>}
-              description="A workspace for checking market data, tracking holdings and planning savings goals."
+              description="I built this workspace to research markets, track my holdings and plan savings goals. The challenge was showing when the numbers were current and what to do when data was missing."
             />
             <div role="group" aria-label="Product walkthrough stages" className="aperture-selector aperture-product-selector mt-7">
               {walkthrough.map((item, index) => (

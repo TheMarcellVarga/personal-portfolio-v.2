@@ -2,7 +2,12 @@ import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { projects } from "../../app/data/projects";
 
-test.use({ launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] } });
+// Allow a software WebGL fallback without forcing all browser compositing onto it.
+test.use({
+  launchOptions: {
+    args: ["--enable-unsafe-swiftshader", "--disable-accelerated-2d-canvas"],
+  },
+});
 
 async function prepareHomepage(page: Page) {
   await page.addInitScript(() => {
@@ -31,17 +36,17 @@ test("homepage presents the product-engineering story and selected work", async 
   await expect(page.locator('#work a[href="/ai-finance"]')).toBeVisible();
   await expect(page.locator('#work a[href="/first-revenue-game"]')).toHaveCount(0);
   const wildRoute = page.locator('#work a[href="/wild-route"]');
-  await expect(wildRoute).toBeVisible();
-  await expect(wildRoute).toContainText("In progress");
+  await expect(wildRoute).toBeAttached();
+  await expect(page.locator('[data-project="wild-route"]')).toContainText("In progress");
   await expect(page.locator("#work").getByRole("heading", { name: "In progress" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /Coming soon.*GitHub/ })).toHaveAttribute(
+  await expect(page.locator("#work").getByRole("link", { name: "GitHub" })).toHaveAttribute(
     "href",
     "https://github.com/TheMarcellVarga?tab=repositories",
   );
   await expect(page.locator("#work")).not.toContainText("Supporting work");
   await expect(page.locator('#work a[href="/threadscribe"]')).toHaveCount(0);
-  await expect(page.locator('#work a[href="/focusin"]')).toBeVisible();
-  await expect(page.locator('#work a[href="/endless-activity"]')).toBeVisible();
+  await expect(page.locator('#work a[href="/focusin"]')).toBeAttached();
+  await expect(page.locator('#work a[href="/endless-activity"]')).toBeAttached();
   await expect(page.locator('#work a[href="/catchscan"]')).toHaveCount(0);
 
   await expect(page.getByRole("button", { name: /legacy projects/i })).toHaveAttribute(
@@ -50,6 +55,25 @@ test("homepage presents the product-engineering story and selected work", async 
   );
   await expect(page.locator("[data-case-study-content] a")).toHaveCount(6);
   await expect(page.locator('#work a[href="/about"]')).toHaveCount(0);
+});
+
+test("independent projects lead the homepage and the employer appears only in experience", async ({ page }) => {
+  await prepareHomepage(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const work = page.locator("[data-case-study-content] a");
+  for (const [index, href] of ["/ai-finance", "/wild-route", "/focusin"].entries()) {
+    await expect(work.nth(index)).toHaveAttribute("href", href);
+  }
+  await expect(page.locator("#hero a[download]").last()).toHaveAttribute("href", "/MarcellVargaResume2026.pdf");
+  await expect(page.locator("#trajectory")).toContainText("AXON Networks");
+  for (const section of ["#hero", "#process", "#work", "#contact"]) {
+    await expect(page.locator(section)).not.toContainText(/AXON/i);
+  }
+  await expect(page.locator('meta[name="description"]')).not.toHaveAttribute("content", /AXON/i);
+  await page.goto("/about");
+  await expect(page.locator("main")).not.toContainText(/AXON/i);
+  expect((await page.request.get("/axon-networks")).status()).toBe(404);
 });
 
 test("homepage is ready behind the playing intro", async ({ page }) => {
@@ -142,7 +166,34 @@ test("capabilities keep the heading above varied row compositions", async ({ pag
   await expect(section.getByRole("navigation")).toHaveCount(0);
 });
 
-test("capability graphics stay usable without WebGL", async ({ page }) => {
+test("selected work expands just one preview and keeps every case study reachable", async ({ page }) => {
+  await page.goto("/#work");
+  const work = page.locator("#work");
+  const rows = work.locator("[data-project]");
+  const open = rows.locator('button[aria-expanded="true"]');
+  await expect(rows).toHaveCount(5);
+  await expect(open).toHaveText(/Aperture/);
+  for (const [index, device] of ["laptop", "browser", "window", "phone", "landscape"].entries()) {
+    const row = rows.nth(index);
+    if (index) await row.getByRole("button").press("Enter");
+    await expect(open).toHaveCount(1);
+    await expect(work.locator("canvas")).toHaveCount(1);
+    await expect(row.locator(`[data-device="${device}"]`)).toHaveAttribute("data-renderer", "three", { timeout: 10000 });
+    await expect(row.getByRole("link")).toBeVisible();
+    await expect(work.getByRole("link", {name: /case study/i})).toHaveCount(1);
+    await expect(work.locator("[data-device] button")).toHaveCount(0);
+  }
+  await open.press("Space");
+  await expect(work.locator("canvas")).toHaveCount(0);
+  await expect(open).toHaveCount(0);
+  await work.getByRole("button", {name: /legacy projects/i}).click();
+  await expect(work.locator("#legacy-project-list a")).toHaveCount(3);
+  await rows.first().getByRole("button").click();
+  await rows.first().getByRole("link").click();
+  await expect(page).toHaveURL(/\/ai-finance$/);
+});
+
+test("capabilities and mobile project screens stay usable without WebGL", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await prepareHomepage(page);
   await page.addInitScript(() => {
@@ -169,6 +220,19 @@ test("capability graphics stay usable without WebGL", async ({ page }) => {
   await expect(page.locator("#process")).toContainText("React");
   await expect(page.locator("#process")).toContainText("Figma");
   await expect(page.locator("#process").getByRole("button")).toHaveCount(0);
+  await page.setViewportSize({ width: 320, height: 670 });
+  const entries = page.locator("#work [data-project]");
+  await expect(entries).toHaveCount(5);
+  for (const [index, row] of (await entries.all()).entries()) {
+    if (index) await row.getByRole("button").click();
+    const stage = row.locator("[data-device]");
+    await stage.scrollIntoViewIfNeeded();
+    await expect(stage.locator("canvas")).toHaveAttribute("data-webgl-attempted", "true");
+    await expect(stage).toHaveAttribute("data-renderer", "image");
+    expect(await stage.evaluate(el => el.getBoundingClientRect().right)).toBeLessThanOrEqual(320);
+    await expect(row.getByRole("link")).toBeVisible();
+    await expect.poll(() => stage.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
 });
 
 test.describe("ambient capability graphics", () => {
@@ -183,11 +247,14 @@ test.describe("ambient capability graphics", () => {
           if (contextId === "webgl2" && context instanceof WebGL2RenderingContext && this.parentElement?.dataset.expertiseGraphic && !tracked.has(context)) {
             tracked.add(context);
             const canvas = this;
-            const draw = context.drawElements;
-            context.drawElements = (...args: Parameters<WebGL2RenderingContext["drawElements"]>) => {
-              canvas.dataset.drawCalls = String(Number(canvas.dataset.drawCalls ?? 0) + 1);
-              return Reflect.apply(draw, context, args);
-            };
+            // Three.js uses drawArrays for non-indexed shapes and drawElements for indexed ones.
+            for (const method of ["drawArrays", "drawElements"] as const) {
+              const draw = context[method];
+              context[method] = (...args: number[]) => {
+                canvas.dataset.drawCalls = String(Number(canvas.dataset.drawCalls ?? 0) + 1);
+                return Reflect.apply(draw, context, args);
+              };
+            }
           }
           return context;
         },
@@ -757,7 +824,7 @@ test("selected work exposes canonical metadata and is listed in the sitemap", as
   for (const [route] of selectedRoutes.slice(0, 6)) {
     expect(sitemapText).toContain(`https://marcellvarga.com${route}`);
   }
-  for (const route of ["/catchscan", "/askcody", "/ess"]) {
+  for (const route of ["/axon-networks", "/catchscan", "/askcody", "/ess"]) {
     expect(sitemapText).not.toContain(`https://marcellvarga.com${route}`);
   }
 });
@@ -769,7 +836,7 @@ test("utility routes keep titles, social metadata, and canonicals aligned", asyn
   await expect(page).toHaveTitle("Marcell Varga | UX & Frontend Engineer in Singapore");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    /clear, resilient interfaces/i,
+    /independent projects/i,
   );
 
   await page.goto("/about");

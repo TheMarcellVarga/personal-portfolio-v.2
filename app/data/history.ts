@@ -18,10 +18,10 @@ export const history: HistoryItem[] = [
       end: "",
     },
     description: [
-      "Designing and building product interfaces across UX, UI, and frontend implementation.",
-      "Creating prototypes, component patterns, and AI-aware workflows with engineering and analytics teams.",
+      "I design and build tools that help telecom providers monitor service quality, trace faults and investigate Wi-Fi issues.",
+      "I took a configurable analytics workspace from interaction design through implementation, including work on the APIs behind saved views.",
     ],
-    skills: ["UX", "React", "TypeScript", "Node.js", "AI-aware UX"],
+    skills: ["Product design", "React", "TypeScript", "Data visualisation"],
   },
   {
     company: "MapsPeople",
@@ -31,21 +31,21 @@ export const history: HistoryItem[] = [
       end: "Apr 2022",
     },
     description: [
-      "Improved the MapsIndoors CMS through research, interaction design, and animated prototypes.",
-      "Worked with Jira, documentation, accessibility, and the company design system inside a SaaS product team.",
+      "I researched how people managed indoor maps and prototyped changes to the MapsIndoors editor.",
+      "I worked with engineers on the handoff and documented accessible patterns for the design system.",
     ],
     skills: ["Figma", "Prototyping", "Accessibility", "SaaS UX"],
   },
   {
     company: "University College of Northern Denmark",
-    jobTitle: "Multimedia Design",
+    jobTitle: "AP Degree in Multimedia Design",
     time: {
-      start: "Aug 2020",
+      start: "Sep 2020",
       end: "Jun 2022",
     },
     description: [
-      "Built a foundation in UX/UI, frontend development, content production, and product communication.",
-      "Applied research, usability testing, and design-to-code delivery in practical projects with real companies.",
+      "I studied interaction design, frontend development and digital communication.",
+      "On client projects, I tested prototypes with users and built the interfaces in code.",
     ],
     skills: ["UX/UI", "Frontend", "Research", "Content Strategy"],
   },

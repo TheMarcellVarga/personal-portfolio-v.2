@@ -81,7 +81,7 @@ export const projects: Project[] = [
   {
     title: "Wild Route",
     titleAccent: "Route",
-    subTitle: "Prompt-first route planning for adventure travelers",
+    subTitle: "Planning a multi-stop trip from a short travel brief",
     date: "2026",
     description:
       "A deployed prompt-first travel planner that turns a rough adventure brief into ranked multi-stop routes with visible reasoning, estimates, and booking boundaries.",
@@ -120,7 +120,7 @@ export const projects: Project[] = [
   {
     title: "Focusin",
     titleAccent: "Focusin",
-    subTitle: "A native macOS focus-and-reset loop",
+    subTitle: "A macOS menu bar app for timed breaks",
     date: "2026",
     description:
       "A local-first SwiftUI menu bar app that turns a focus deadline into one state-aware micro-break, then gets out of the way.",
@@ -139,7 +139,7 @@ export const projects: Project[] = [
   {
     title: "Endless Activity",
     titleAccent: "Activity",
-    subTitle: "A native iOS activity deck for the moment between plans",
+    subTitle: "Finding and saving activities for spare time on iOS",
     date: "2026",
     description:
       "A local-first SwiftUI product that turns boredom into a quick, realistic choice through a curated swipe deck and practical filters.",

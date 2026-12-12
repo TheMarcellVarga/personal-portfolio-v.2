@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "cabinet grotesk",
+        "createdAt": "2026-12-12T09:39:06.624Z",
+        "reason": "Portfolio DESIGN.md line 120 explicitly documents the pre-existing Cabinet Grotesk faces. The shared text stack remains unchanged."
+      }
+    ]
+  }
+}

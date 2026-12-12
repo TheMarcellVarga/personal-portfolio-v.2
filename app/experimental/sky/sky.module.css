@@ -1,0 +1,455 @@
+.page {
+  --blue: #1459f8;
+  --ink: #0b2143;
+  --margin: clamp(1.35rem, 5.6vw, 10rem);
+  font-family: "Cabinet Grotesk", var(--font);
+  font-weight: 500;
+  color: var(--ink);
+  background: white;
+  overflow: clip;
+}
+.page ::selection {
+  color: white;
+  background: var(--blue);
+}
+.hero,
+.work {
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+}
+.hero {
+  background:
+    radial-gradient(ellipse 85% 87% at 86% 49%, #94caff 0%, #c7e5ff 48%, transparent 87%),
+    linear-gradient(166deg, #f8fbff 2%, #e1f1ff 61%, #fff 88%);
+  overflow: hidden;
+}
+.atmosphere,
+.hero::after,
+.sketch,
+.sun::after,
+.plane :is(svg, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  background: linear-gradient(transparent 69%, #fff6 80%, white 98%);
+}
+.header,
+.foot {
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  inset-inline: var(--margin);
+  letter-spacing: -0.026em;
+  font-size: clamp(1.05rem, 1.32vw, 1.6rem);
+}
+.header {
+  top: clamp(1rem, 4svh, 4rem);
+}
+.header nav {
+  display: flex;
+  gap: clamp(1.8rem, 3.2vw, 4rem);
+}
+.page a,
+.foot div {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  transition: color 0.2s;
+}
+.page a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 5px;
+}
+.page a:hover {
+  color: var(--blue);
+}
+.page a svg {
+  transition: transform 0.35s;
+}
+.page a:hover svg {
+  transform: translate(3px, -3px);
+}
+.page a:active {
+  translate: 0 1px;
+}
+.mark {
+  width: clamp(4.45rem, 6.25vw, 7.6rem);
+  color: var(--blue);
+}
+.mark svg {
+  width: 100%;
+}
+.foot {
+  bottom: clamp(1.4rem, 5svh, 5rem);
+}
+.foot div,
+.foot a {
+  gap: 0.6em;
+}
+.foot svg {
+  color: var(--blue);
+}
+.hero .foot a:hover svg {
+  transform: translateY(4px);
+}
+.foot time {
+  font: 400 0.81em var(--mono-font);
+  letter-spacing: -0.045em;
+}
+.identity {
+  position: absolute;
+  top: 49.5%;
+  left: var(--margin);
+  transform: translateY(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+.identity h1 {
+  margin-left: -0.055em;
+  font-size: min(13.2vw, 22svh);
+  line-height: 0.82;
+  font-weight: 500;
+  letter-spacing: -0.037em;
+}
+.identity h1 > span {
+  display: block;
+}
+.dot {
+  color: var(--blue);
+}
+.identity p {
+  font-size: clamp(1.32rem, 2.12vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.036em;
+  margin-top: 1.84em;
+}
+.scene {
+  position: absolute;
+  aspect-ratio: 5/4;
+  width: min(59vw, 99svh);
+  top: 52%;
+  left: 71%;
+  transform: translate(-50%, -50%);
+  color: var(--blue);
+  pointer-events: none;
+}
+.sun {
+  position: absolute;
+  top: 11%;
+  left: 18%;
+  width: 64%;
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #155aff 24%, #569dff 76%);
+  border-radius: 50%;
+  overflow: hidden;
+}
+.sun::after {
+  content: "";
+  background: radial-gradient(circle, #fff9 0.9px, transparent 1.2px) 0 0/5px 5px;
+  mask-image: linear-gradient(transparent 20%, black);
+}
+.photo {
+  position: absolute;
+  top: 1%;
+  left: 23%;
+  width: 55%;
+  mask-image: linear-gradient(black 64%, transparent 85%);
+}
+.photo img {
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) contrast(1.05);
+}
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mask: url(/images/personalpageprofilealt.webp) center / contain no-repeat;
+  background: #102e59;
+  mix-blend-mode: screen;
+  opacity: 0.46;
+}
+.horizon,
+.highCloud,
+.rightCloud,
+.lowerCloud {
+  position: absolute;
+  pointer-events: none;
+}
+.horizon {
+  width: 78%;
+  left: -38%;
+  bottom: -10%;
+  opacity: 0.8;
+}
+.highCloud {
+  width: 56%;
+  right: -30%;
+  top: 18%;
+  opacity: 0.78;
+}
+.lowerCloud {
+  width: 112%;
+  left: -28%;
+  top: 69%;
+}
+.rightCloud {
+  width: 112%;
+  right: -41%;
+  top: 55%;
+}
+.plane {
+  position: absolute;
+  width: 16%;
+  aspect-ratio: 1;
+  left: 87.4%;
+  top: 30.875%;
+  translate: -50% -50%;
+  rotate: -32deg;
+}
+.plane canvas {
+  display: none;
+}
+.plane[data-ready] canvas {
+  display: block;
+}
+.plane[data-ready] svg {
+  display: none;
+}
+.work {
+  padding: 7rem var(--margin) 9rem;
+  display: grid;
+  grid-template-columns: 37% 56%;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(white, #f2f8ff);
+}
+.project {
+  font-size: clamp(1.15rem, 1.6vw, 2rem);
+  line-height: 1.42;
+  letter-spacing: -0.025em;
+}
+.label {
+  color: #144ecc;
+  font-size: 0.85em;
+}
+.project h2 {
+  font-size: 8.3vw;
+  line-height: 1;
+  letter-spacing: -0.039em;
+  margin: 0.16em 0 0.32em -0.042em;
+}
+.project a {
+  margin-top: 1.6em;
+  gap: 1em;
+  font-size: 0.93em;
+  border-bottom: 1.5px solid var(--blue);
+}
+.project svg {
+  color: var(--blue);
+}
+.product {
+  position: relative;
+  aspect-ratio: 1.38;
+  perspective: 1300px;
+  transform-style: preserve-3d;
+}
+.product img {
+  position: absolute;
+  width: 90%;
+  border-radius: 1.1vw;
+  box-shadow:
+    0 2.8vw 5vw -1.6vw #0b327958,
+    0 1vw 2vw -1vw #07337938;
+  transition: translate 0.48s ease-out;
+}
+.product img:first-child {
+  top: 0;
+  right: 0;
+  transform: rotateY(-9deg) rotateZ(4deg);
+}
+.product img:last-child {
+  bottom: 0;
+  left: 0;
+  transform: rotateY(-9deg) rotateZ(-4deg);
+}
+.product:hover img:first-child {
+  translate: 0 -5%;
+}
+.product:hover img:last-child {
+  translate: 0 3%;
+}
+@media (max-aspect-ratio: 1/1) {
+  .identity {
+    top: 15%;
+    left: 0;
+    width: 100%;
+    transform: none;
+    text-align: center;
+  }
+  .identity h1 {
+    font-size: min(14.5vw, 12.1svh);
+    white-space: nowrap;
+    letter-spacing: -0.037em;
+    margin: 0;
+  }
+  .identity h1 > span {
+    display: inline-block;
+  }
+  .identity p {
+    margin-top: 0.8em;
+    font-size: clamp(1.22rem, 3.5vw, 2rem);
+  }
+  .scene {
+    left: 50%;
+    top: 62%;
+    width: min(106vw, 76svh);
+  }
+  .hero::after {
+    background: linear-gradient(transparent 74%, white 96%);
+  }
+  .highCloud {
+    top: 32%;
+    width: 100%;
+    right: -53%;
+  }
+  .horizon {
+    width: 115%;
+    bottom: 14%;
+    left: -65%;
+  }
+  .work {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 6svh;
+    padding-block: 5rem 8rem;
+  }
+  .project {
+    max-width: 32em;
+  }
+  .project h2 {
+    font-size: min(16vw, 13svh);
+  }
+  .project a {
+    margin-top: 1em;
+  }
+  .product {
+    width: min(96%, 58svh);
+    justify-self: center;
+  }
+  .product img {
+    border-radius: 2vw;
+  }
+}
+@media (max-width: 620px) {
+  .header nav {
+    gap: 1.3rem;
+  }
+  .header {
+    font-size: 1rem;
+    top: 1.1rem;
+  }
+  .foot {
+    font-size: 0.94rem;
+    bottom: 1.45rem;
+  }
+  .foot div,
+  .foot a {
+    gap: 0.42em;
+  }
+  .mark {
+    width: 3.6rem;
+  }
+  .foot svg {
+    width: 18px;
+  }
+  .foot time {
+    font-size: 0.78em;
+  }
+}
+@media (max-aspect-ratio: 3/5) {
+  .identity h1 {
+    font-size: min(30vw, 12.2svh);
+    line-height: 0.83;
+  }
+  .identity h1 > span {
+    display: block;
+  }
+  .identity {
+    top: max(13%, 5.1rem);
+  }
+  .scene {
+    top: 66.5%;
+    width: min(105vw, 67svh);
+  }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .header {
+    top: 0.25rem;
+  }
+  .foot {
+    bottom: 0.45rem;
+  }
+  .identity h1 {
+    font-size: 21svh;
+  }
+  .identity p {
+    margin-top: 1.1em;
+    font-size: 1.1rem;
+  }
+  .scene {
+    width: 90svh;
+  }
+}
+@media (max-width: 365px) {
+  .foot time {
+    display: none;
+  }
+  .header nav {
+    gap: 0.85rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page * {
+    transition: none !important;
+  }
+}
+.chart {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.62;
+}
+.chart g {
+  clip-path: inset(0);
+}
+@media (max-aspect-ratio: 1/1) {
+  .chart {
+    inset: auto 0 5%;
+    height: 49%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page:not([data-animated]) :is(.identity, .scene, .mark) {
+    animation: ready 0s 1.5s backwards;
+  }
+  @keyframes ready {
+    from {
+      visibility: hidden;
+    }
+    to {
+      visibility: visible;
+    }
+  }
+}

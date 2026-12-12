@@ -5,14 +5,12 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
 } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  AnimatePresence,
   motion,
   useMotionValueEvent,
   useScroll,
@@ -29,23 +27,23 @@ import {
   ArrowRight,
   Blocks,
   ArrowUpRight,
-  ChevronDown,
   Download,
   Github,
   Linkedin,
   Mail,
   MousePointer2,
   PanelsTopLeft,
-  Plug,
-  RadioTower,
+  FileSearch,
+  FlaskConical,
+  GitPullRequest,
+  ScanSearch,
 } from "lucide-react";
-import { SiD3Dotjs, SiFigma, SiNodedotjs, SiReact, SiSpring, SiTypescript } from "react-icons/si";
+import { SiD3Dotjs, SiFigma, SiReact, SiTypescript } from "react-icons/si";
 import Header from "./header";
 import Footer from "./footer";
-import { EndlessActivityPreview } from "./components/EndlessActivityPreview";
 import { history, type HistoryItem } from "./data/history";
 import { resume } from "./data/resume";
-import { projects, type Project } from "./data/projects";
+import { ProjectShowcase } from "./components/ProjectShowcase";
 import { SectionLabel } from "./components/SectionLabel";
 import { HomeIntro } from "./components/HomeIntro";
 import { PageBackground } from "./components/PageBackground";
@@ -56,8 +54,11 @@ import { SplitTextReveal } from "./components/SplitTextReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const introduction =
+  "I’m based in Singapore, where I design and build apps for the web, Mac and iPhone. Two of my biggest interests, investing and travel, inspired my latest projects.";
+
 const principlesStatement =
-  "I like making complex things feel simple. For me, design and code are two parts of the same process.";
+  "I start with the decision someone needs to make. Then I design the interaction and build the software behind it.";
 
 const PRINCIPLES_REVEAL_END = 0.74;
 
@@ -70,32 +71,6 @@ const contactLinkLabelClassName =
   "min-w-0 break-words font-label text-[0.72rem] font-medium uppercase leading-6 tracking-[0.08em] text-white/80 [overflow-wrap:anywhere] sm:tracking-[0.16em]";
 
 
-const featuredProjectOrder = [
-  "Aperture Financial Intelligence",
-  "First Revenue Game",
-];
-
-const supportingProjectOrder = [
-  "Focusin",
-  "Endless Activity",
-  "Burnout 3: Takedown for iOS",
-];
-
-const comingSoonProject: Project = {
-  title: "Coming soon",
-  subTitle: "More projects in the works",
-  date: "",
-  description: "",
-  highlight: "",
-  skills: [],
-  link: "https://github.com/TheMarcellVarga?tab=repositories",
-  image: "",
-  category: "More projects",
-  backgroundClass: "",
-  status: "Guided product walkthrough",
-  portfolioPlacement: "supporting",
-};
-
 // Flip to true when the case studies need to be temporarily covered again.
 const SHOW_CASE_STUDY_RESTRUCTURING_NOTICE = false;
 
@@ -104,7 +79,7 @@ const expertiseAreas = [
     title: "Designing interactions",
     kind: "ux",
     description:
-      "I work through the details of a flow until it feels clear and natural to use.",
+      "How much attention should a break reminder ask for? I designed Focusin to suggest one short activity right from the Mac menu bar.",
     tools: [
       { label: "Figma", icon: SiFigma },
       { label: "Interaction design", icon: MousePointer2 },
@@ -116,7 +91,7 @@ const expertiseAreas = [
     title: "Building interfaces",
     kind: "frontend",
     description:
-      "I turn designs into interfaces, with care for accessibility and the pieces that hold everything together.",
+      "In Aperture, I want to know how recent a price is before I use it. I built the interface to show when the data was last updated and when a source is unavailable.",
     tools: [
       { label: resume.skillGroups[0].items[0], icon: SiReact },
       { label: resume.skillGroups[0].items[1], icon: SiTypescript },
@@ -128,12 +103,12 @@ const expertiseAreas = [
     title: "Working with AI",
     kind: "ai",
     description:
-      "I use AI as part of the process, while keeping the decisions and judgment my own.",
+      "I use AI to explore ideas and look for edge cases. In Wild Route, I kept route generation rule-based so I could reproduce a trip and test changes against it.",
     tools: [
-      { label: resume.skillGroups[2].items[0], icon: SiNodedotjs },
-      { label: resume.skillGroups[2].items[1], icon: SiSpring },
-      { label: resume.skillGroups[2].items[2], icon: Plug },
-      { label: resume.skillGroups[2].items[3], icon: RadioTower },
+      { label: "Research", icon: FileSearch },
+      { label: "Prototyping", icon: FlaskConical },
+      { label: "Code review", icon: GitPullRequest },
+      { label: "Testing", icon: ScanSearch },
     ],
   },
 ] as const;
@@ -237,10 +212,6 @@ function fadeInUp(delay = 0) {
   };
 }
 
-function isExternalProjectLink(link: string) {
-  return link.startsWith("http");
-}
-
 function readIntroAlreadySeen() {
   if (typeof window === "undefined") return false;
 
@@ -259,70 +230,23 @@ function readIntroAlreadySeen() {
   return document.cookie.includes("mv-home-intro-seen=1");
 }
 
-function HistoryItemComponent({ 
-  item, 
-  index, 
-}: { 
-  item: HistoryItem; 
-  index: number; 
-}) {
+function HistoryItemComponent({ item, index }: { item: HistoryItem; index: number }) {
   return (
     <article
       id={`history-item-${index}`}
-      className="relative flex min-h-0 sm:min-h-[18rem] snap-center flex-col overflow-hidden rounded-[1.9rem] border border-white/60 bg-white/78 p-7 sm:p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.72),0_12px_40px_rgba(11,17,26,0.04)] transition-[border-color] duration-300 sm:rounded-[2.1rem]"
+      className="relative border-t border-custom-blue/20 py-9 sm:py-12"
     >
-      <div className="relative z-10 flex h-full flex-col">
-        <div className="mb-5 flex items-start justify-between gap-4">
-          <div
-            className="inline-flex items-center justify-center text-custom-blue/68"
-          >
-            <span className="font-label text-[0.56rem] font-semibold tracking-[0.16em]">
-              0{index + 1}
-            </span>
-          </div>
-          {index === 0 && (
-            <span
-              className="font-label rounded-full bg-custom-teal/12 px-2.5 py-1.5 text-[0.54rem] font-medium uppercase tracking-[0.15em] text-custom-blue shadow-[inset_0_1px_0_rgba(255,255,255,0.58)]"
-            >
-              Current
-            </span>
-          )}
-        </div>
-
-        <div className="space-y-1">
-          <h3 className="max-w-none font-display text-[1.25rem] font-medium leading-[1.2] tracking-[-0.02em] text-custom-blue sm:text-[1.38rem] sm:leading-[1.06]">
-            {item.jobTitle}
-          </h3>
-          <p className="font-label text-[0.72rem] font-medium uppercase tracking-[0.16em] text-custom-blue/70">
-            {item.company}
-          </p>
-        </div>
-
-        <div className="mt-2.5 grid max-w-[32rem] gap-2.5">
-          {item.description.map((paragraph: string) => (
-            <p
-              key={paragraph}
-              className="text-[0.9375rem] leading-7 text-custom-blue/70 sm:text-[0.78rem] sm:leading-6"
-            >
-              {paragraph}
-            </p>
-          ))}
-        </div>
-
-        <div className="mt-auto flex flex-wrap gap-2 pt-5">
-          <span className="font-label rounded-full bg-custom-blue/8 px-3 py-1.5 text-[0.66rem] font-medium uppercase tracking-[0.14em] text-custom-blue/78 shadow-[inset_0_1px_0_rgba(255,255,255,0.58)]">
-            {item.time.start} {item.time.end ? `- ${item.time.end}` : "- Present"}
-          </span>
-          {item.skills.map((skill: string) => (
-            <span
-              key={skill}
-              className="font-label rounded-full bg-custom-blue/8 px-3 py-1.5 text-[0.66rem] font-medium uppercase tracking-[0.14em] text-custom-blue/78 shadow-[inset_0_1px_0_rgba(255,255,255,0.58)]"
-            >
-              {skill}
-            </span>
-          ))}
-        </div>
+      <p className="font-label text-[0.68rem] font-medium uppercase tracking-[0.16em] text-[var(--title-accent)]">
+        {item.time.start} – {item.time.end || "Present"}
+      </p>
+      <h3 className="mt-5 text-balance font-display text-[clamp(1.8rem,3vw,2.85rem)] font-medium leading-[1.05] tracking-[-0.04em]">
+        {item.jobTitle}
+      </h3>
+      <p className="mt-2 text-lg text-custom-blue/80">{item.company}</p>
+      <div className="mt-5 max-w-[58ch] space-y-3 text-base leading-7 text-custom-blue/75">
+        {item.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </div>
+      <p className="mt-6 text-sm leading-6 text-custom-blue/70">{item.skills.join("  /  ")}</p>
     </article>
   );
 }
@@ -353,141 +277,12 @@ function scrollToId(id: string, reducedMotion: boolean) {
   const targetTop =
     window.scrollY +
     rect.top -
-    Math.max((window.innerHeight - rect.height) / 2, 96);
+    (id === "work" ? 96 : Math.max((window.innerHeight - rect.height) / 2, 96));
 
   window.scrollTo({
     top: Math.max(0, targetTop),
     behavior: reducedMotion ? "auto" : "smooth",
   });
-}
-
-function ProjectListItem({
-  project,
-  numberLabel,
-  index,
-  shouldReduceMotion,
-  isCompactViewport,
-  setActiveProjectImage,
-  className = "",
-  destination = project.link,
-  statusLabel = project.status,
-  inProgress = false,
-  comingSoon = false,
-}: {
-  project: Project;
-  numberLabel: string;
-  index: number;
-  shouldReduceMotion: boolean;
-  isCompactViewport: boolean;
-  setActiveProjectImage: (image: string | null) => void;
-  className?: string;
-  destination?: string;
-  statusLabel?: string;
-  inProgress?: boolean;
-  comingSoon?: boolean;
-}) {
-  return (
-    <motion.article
-      key={project.title}
-      initial={{ opacity: 0, y: 15 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.05 }}
-      onMouseEnter={() =>
-        !shouldReduceMotion &&
-        !isCompactViewport &&
-        setActiveProjectImage(project.image || null)
-      }
-      onMouseLeave={() => setActiveProjectImage(null)}
-      className={`group relative ${className}`}
-    >
-      <Link
-        href={destination}
-        target={isExternalProjectLink(destination) ? "_blank" : undefined}
-        rel={isExternalProjectLink(destination) ? "noreferrer" : undefined}
-        className={`grid grid-cols-[minmax(0,1fr)] gap-4 rounded-none border-b border-custom-blue/15 px-0 py-9 transition-colors duration-500 hover:bg-custom-blue/[0.01] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-custom-blue sm:rounded-none sm:px-0 sm:py-6 md:grid-cols-[minmax(0,1.15fr)_auto_minmax(0,0.95fr)_auto] md:items-center md:gap-8 md:px-0 md:py-8 ${comingSoon ? "coming-soon-row" : ""}`}
-      >
-        <div data-mobile-project-card className="grid min-w-0 gap-5 md:hidden">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-custom-blue/5">
-            {!project.image ? (
-              <div aria-hidden="true" className={`flex h-full items-center justify-center ${comingSoon ? "coming-soon-preview text-custom-blue/65" : "bg-custom-blue text-white/80"}`}>
-                <Github className="h-12 w-12" />
-              </div>
-            ) : project.caseStudyId === "endless-activity" ? <EndlessActivityPreview /> : (
-            <Image
-              src={project.image}
-              alt={`${project.title} preview`}
-              fill
-              sizes="(max-width: 767px) calc(100vw - 4rem), 0px"
-              className="object-cover"
-            />
-            )}
-          </div>
-          <div className="min-w-0">
-            <div className="mb-3 flex items-center justify-between gap-3 text-xs leading-5 text-custom-blue/60">
-              <span className="font-mono">{numberLabel}</span>
-              <span className="flex items-center gap-2 text-right">{inProgress && <span className="rounded-full bg-custom-blue/10 px-3 py-1 text-custom-blue">In progress</span>}{statusLabel}</span>
-            </div>
-            <div className="flex items-start justify-between gap-4">
-              <h3 className="min-w-0 text-pretty font-display text-[clamp(1.5rem,6.6vw,1.875rem)] font-medium leading-[1.15] tracking-[-0.02em] text-custom-blue">
-                {project.title}
-              </h3>
-              <ArrowUpRight aria-hidden="true" className="mt-1.5 h-5 w-5 shrink-0 text-custom-blue/75" />
-            </div>
-            <p className="mt-3 text-sm leading-6 text-custom-blue/70">
-              {project.subTitle}
-            </p>
-            <p className="mt-4 text-xs leading-5 text-custom-blue/60">
-              {project.skills.slice(0, 4).join(" · ")}
-            </p>
-          </div>
-        </div>
-        <div className="hidden md:contents">
-        <div className="flex min-w-0 flex-row items-start gap-3 sm:flex-row sm:items-center sm:gap-8 md:col-span-1">
-          <span className="font-label min-w-[1.25rem] pt-1 text-[0.62rem] font-bold sm:min-w-[2.5rem] sm:pt-0 text-custom-blue/70">
-            {numberLabel}
-          </span>
-          <div className="flex flex-1 items-center justify-between gap-4">
-            <h3 className="min-w-0 text-pretty font-display text-[clamp(1.7rem,7.5vw,2rem)] leading-[1.05] sm:leading-[1.02] tracking-[-0.02em] text-custom-blue transition-transform duration-500 group-hover:translate-x-0 sm:text-[2.2rem] md:group-hover:translate-x-2 lg:text-[2.8rem]">
-              {project.title}
-            </h3>
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-custom-blue/10 transition-all duration-500 group-hover:rotate-45 group-hover:bg-custom-blue group-hover:text-white md:hidden">
-              <ArrowUpRight className="h-4 w-4 shrink-0" />
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap gap-x-4 gap-y-1 md:col-span-1 md:justify-self-end md:justify-end">
-          {project.skills.slice(0, 4).map((skill) => (
-            <span
-              key={skill}
-              className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-custom-blue/70 sm:text-[0.58rem] sm:tracking-[0.15em]"
-            >
-              {skill}
-            </span>
-          ))}
-        </div>
-
-        <div className="flex items-center justify-between gap-6 md:justify-self-end">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-left md:flex-col md:items-end md:gap-0.5 md:text-right">
-            {inProgress && <span className="mb-1 rounded-full bg-custom-blue/10 px-3 py-1 text-xs font-medium text-custom-blue">In progress</span>}
-            <span className="font-label text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-custom-blue/70 sm:text-[0.58rem] sm:tracking-[0.18em]">
-              {project.category}
-            </span>
-            <span className="font-label text-[0.6875rem] font-bold text-custom-blue/70 sm:text-[0.58rem]">
-              {statusLabel}
-            </span>
-          </div>
-        </div>
-
-        <div className="hidden h-10 w-10 items-center justify-center rounded-full border border-custom-blue/10 transition-all duration-500 group-hover:rotate-45 group-hover:bg-custom-blue group-hover:text-white sm:h-12 sm:w-12 md:flex md:justify-self-end">
-          <ArrowUpRight className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
-        </div>
-
-        </div>
-      </Link>
-    </motion.article>
-  );
 }
 
 function CaseStudyRestructuringNotice() {
@@ -535,7 +330,6 @@ function CaseStudyRestructuringNotice() {
 
 export default function Page() {
   const [isOpen, setIsOpen] = useState(false);
-  const [legacyProjectsOpen, setLegacyProjectsOpen] = useState(false);
   const [footerHover, setFooterHover] = useState(false);
   const [typedText, setTypedText] = useState("");
   const [introStage, setIntroStage] = useState<
@@ -553,25 +347,6 @@ export default function Page() {
 
   const heroRef = useRef<HTMLElement>(null);
   const principlesRef = useRef<HTMLElement>(null);
-  const workSectionRef = useRef<HTMLElement>(null);
-  const [activeProjectImage, setActiveProjectImage] = useState<string | null>(
-    null,
-  );
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const springConfig = { damping: 32, stiffness: 180, mass: 0.5 };
-  const mouseXSpring = useSpring(mouseX, springConfig);
-  const mouseYSpring = useSpring(mouseY, springConfig);
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [mouseX, mouseY]);
-
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
       setHasMounted(true);
@@ -597,14 +372,10 @@ export default function Page() {
   const portraitY = useTransform(smoothHeroProgress, [0, 1], [0, -80]);
   const portraitScale = useTransform(smoothHeroProgress, [0, 1], [1, 0.965]);
   const liquidProgress = useTransform(smoothHeroProgress, [0.08, 0.55], [0, 1]);
-  const liquidRise = useTransform(liquidProgress, [0, 1], [260, -54]);
+  const liquidRise = useTransform(liquidProgress, [0, 1], [240, -148]);
   const { scrollYProgress: principlesProgress } = useScroll({
     target: principlesRef,
     offset: ["start start", "end end"],
-  });
-  const { scrollYProgress: workScrollProgress } = useScroll({
-    target: workSectionRef,
-    offset: ["start end", "end start"],
   });
   const principlesRevealEnd = PRINCIPLES_REVEAL_END;
   const principlesOpacity = useTransform(
@@ -653,7 +424,7 @@ export default function Page() {
         return;
       }
 
-      const alreadySeen = readIntroAlreadySeen();
+      const alreadySeen = Boolean(window.location.hash) || readIntroAlreadySeen();
       setIntroPlayedThisVisit(!alreadySeen);
       setIntroStage(alreadySeen ? "done" : "playing");
       if (alreadySeen) {
@@ -983,38 +754,6 @@ export default function Page() {
   }, [introStage, shouldReduceMotion]);
 
 
-  const featuredProjects = useMemo(
-    () =>
-      projects
-        .filter(
-          (project) =>
-            project.isListed !== false && project.portfolioPlacement === "featured" && project.caseStudyId !== "wild-route",
-        )
-        .sort(
-          (left, right) =>
-            featuredProjectOrder.indexOf(left.title) -
-            featuredProjectOrder.indexOf(right.title),
-        ),
-    [],
-  );
-  const supportingProjects = useMemo(
-    () =>
-      projects
-        .filter(
-          (project) =>
-            project.isListed !== false && project.portfolioPlacement === "supporting",
-        )
-        .sort(
-          (left, right) =>
-            supportingProjectOrder.indexOf(left.title) -
-            supportingProjectOrder.indexOf(right.title),
-        ),
-    [],
-  );
-  const legacyProjects = useMemo(
-    () => projects.filter((project) => project.portfolioPlacement === "archive"),
-    [],
-  );
   const introIsVisible = introStage !== "done";
   const introHasCompleted = introStage === "done";
   const introHeaderMuted = introStage !== "done";
@@ -1035,7 +774,7 @@ export default function Page() {
         );
         if (Number.isInteger(nextIndex)) setHistoryActiveIndex(nextIndex);
       },
-      { rootMargin: "-48% 0px -48% 0px", threshold: 0 },
+      { rootMargin: "-42% 0px -42% 0px", threshold: 0 },
     );
 
     history.forEach((_, index) => {
@@ -1090,7 +829,7 @@ export default function Page() {
           >
             <div className="absolute inset-0 bg-[#06111c]" />
             <HeroDynamicBackdrop />
-            <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(4,9,15,0.92)_0%,rgba(4,9,15,0.82)_36%,rgba(4,9,15,0.44)_100%)] lg:bg-[linear-gradient(90deg,rgba(4,9,15,0.98)_0%,rgba(4,9,15,0.9)_30%,rgba(4,9,15,0.6)_52%,rgba(4,9,15,0.18)_72%,rgba(4,9,15,0.08)_100%)]" />
+            <div className="absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(4,9,15,0.92)_0%,rgba(4,9,15,0.82)_36%,rgba(4,9,15,0.04)_78%)] lg:bg-[linear-gradient(90deg,rgba(4,9,15,0.98)_0%,rgba(4,9,15,0.9)_30%,rgba(4,9,15,0.26)_52%,rgba(4,9,15,0.18)_72%,rgba(4,9,15,0.08)_100%)]" />
 
             <div className="relative z-30 mx-auto w-full max-w-7xl pt-28 sm:pt-32 lg:hidden">
               <div className="page-gutter sm:px-10">
@@ -1110,29 +849,28 @@ export default function Page() {
                   />
                   <div data-hero-copy className="mt-6 max-w-[30rem]">
                     <p className="text-base leading-7 text-white/90 sm:text-lg sm:leading-8">
-                      I’m Marcell, a UX and frontend engineer based in Singapore.
-                      I design and build interfaces, connecting how things look
-                      with how they work.
+                      {introduction}
                     </p>
                   </div>
                 </div>
-                <div data-hero-cta-group className="home-intro-fold mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 [transform-origin:bottom]">
+                <div data-hero-cta-group className="home-intro-fold mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 [transform-origin:bottom] max-[360px]:gap-x-3">
                   <button
                     onClick={scrollWork}
                     data-cursor-label="View work"
-                    className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-white px-5 py-3 text-sm font-medium text-custom-blue transition hover:bg-white/92 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-white px-5 py-3 text-sm font-medium text-custom-blue transition hover:bg-white/92 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-[360px]:gap-1 max-[360px]:px-2.5"
                   >
                     Selected work
                     <ArrowRight className="h-4 w-4" />
                   </button>
-                  <Link
-                    href="/resume"
-                    data-cursor-label="Open resume"
+                  <a
+                    href="/MarcellVargaResume2026.pdf"
+                    download="Marcell Varga CV.pdf"
+                    data-cursor-label="Download CV"
                     className="inline-flex min-h-12 items-center gap-2 text-sm font-medium text-white/90 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                   >
-                    Resume
+                    Download CV
                     <Download className="h-4 w-4 shrink-0" />
-                  </Link>
+                  </a>
                 </div>
               </div>
               <div className="home-intro-fold relative mt-8 flex h-[23rem] w-full items-end justify-center overflow-hidden sm:h-[30rem] [transform-origin:bottom]">
@@ -1149,7 +887,7 @@ export default function Page() {
               </div>
             </div>
 
-            <div className="relative z-30 mx-auto hidden min-h-[100dvh] w-full max-w-7xl items-center px-6 pb-10 pt-24 sm:px-10 sm:pb-14 lg:flex lg:px-14 lg:pb-12">
+            <div className="relative z-30 mx-auto hidden min-h-[100dvh] w-full max-w-7xl items-center px-6 pb-10 pt-24 sm:px-10 sm:pb-14 lg:flex lg:px-14 lg:pb-16 lg:pt-32">
               <div className="max-w-[36rem]">
                 <motion.div
                   style={enableScrollMotion ? { y: heroPillsY } : undefined}
@@ -1177,13 +915,11 @@ export default function Page() {
                       animate={revealHeroTitle && !shouldReduceMotion}
                       visible={revealHeroTitle}
                       delay={0.08}
-                      className="max-w-[6.6ch] font-display text-[3.35rem] font-semibold leading-[0.95] tracking-[-0.02em] text-white sm:text-[4.5rem] md:text-[5.3rem] lg:text-[6rem] xl:text-[6.8rem] 2xl:text-[7.5rem]"
+                      className="max-w-[6.6ch] font-display text-[3.35rem] font-semibold leading-[0.95] tracking-[-0.02em] text-white sm:text-[4.5rem] md:text-[5.3rem] lg:text-[clamp(5.4rem,min(8.2vw,13dvh),7.5rem)]"
                     />
                     <div data-hero-copy>
-                      <p className="max-w-[30rem] text-[1.02rem] leading-7 text-white/90 sm:text-[1.08rem] sm:leading-8">
-                        I’m Marcell, a UX and frontend engineer based in Singapore.
-                        I design and build interfaces, connecting how things look
-                        with how they work.
+                      <p className="max-w-[min(41vw,32rem)] text-[1.02rem] leading-7 text-white/90 sm:text-[1.08rem] sm:leading-8">
+                        {introduction}
                       </p>
                     </div>
                   </div>
@@ -1203,14 +939,15 @@ export default function Page() {
                       <span>Selected work</span>
                       <ArrowRight className="h-4 w-4" />
                     </button>
-                    <Link
-                      href="/resume"
-                      data-cursor-label="Open resume"
+                    <a
+                      href="/MarcellVargaResume2026.pdf"
+                      download="Marcell Varga CV.pdf"
+                      data-cursor-label="Download CV"
                       className="inline-flex items-center gap-3 rounded-full bg-white/10 px-6 py-3 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)_opacity-60] outline-none transition duration-300 hover:bg-white/14 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06111c]"
                     >
-                      <span className="relative z-10">Resume</span>
+                      <span className="relative z-10">Download CV</span>
                       <Download className="relative z-10 h-4 w-4" />
-                    </Link>
+                    </a>
                     </div>
                   </div>
                 </motion.div>
@@ -1218,9 +955,9 @@ export default function Page() {
 
               <motion.div
                 style={enableScrollMotion ? { y: portraitY, scale: portraitScale } : undefined}
-                className="hero-scroll-layer pointer-events-none absolute inset-y-0 right-[-24vw] z-20 flex items-end sm:right-[-12vw] lg:right-[-4vw] xl:right-[-3vw]"
+                className="hero-scroll-layer pointer-events-none absolute inset-y-0 right-[-24vw] z-20 flex items-end sm:right-[-12vw] lg:right-[1vw] xl:right-[2vw]"
               >
-                <motion.div className="hero-scroll-layer relative flex h-[72svh] min-h-[32rem] w-[min(104vw,46rem)] items-end justify-end sm:h-[78svh] sm:w-[min(88vw,42rem)] lg:h-[86svh] lg:w-[44rem] xl:h-[90svh] xl:w-[50rem]">
+                <motion.div className="hero-scroll-layer relative flex h-[72svh] min-h-[32rem] w-[min(104vw,46rem)] items-end justify-end sm:h-[78svh] sm:w-[min(88vw,42rem)] lg:h-[min(84svh,58vw)] lg:w-[44rem] xl:h-[min(86svh,56vw)] xl:w-[50rem]">
                   <div className="relative flex h-full w-full items-end justify-end">
                     <div className="absolute inset-x-[12%] bottom-[4%] h-[16%] rounded-full bg-[radial-gradient(circle,_rgba(0,0,0,0.42)_0%,_transparent_72%)] blur-2xl" />
                     <div className="absolute inset-y-[8%] left-[10%] w-px bg-[linear-gradient(180deg,transparent,rgba(255,255,255,0.16),transparent)]" />
@@ -1247,7 +984,7 @@ export default function Page() {
                     }
                   : { opacity: introStage === "done" ? 1 : 0 }
               }
-              className="hero-scroll-layer pointer-events-none absolute inset-x-0 bottom-[-17rem] z-40 hidden h-[34rem] overflow-hidden sm:bottom-[-15rem] sm:h-[38rem] md:block"
+              className="hero-scroll-layer pointer-events-none absolute inset-x-0 bottom-[-17rem] z-40 hidden h-[34rem] overflow-hidden sm:bottom-[-21rem] sm:h-[38rem] md:block"
             >
               <div className="absolute inset-x-0 bottom-0 h-[22rem] overflow-hidden rounded-t-[44%] [mask-image:linear-gradient(to_bottom,black_0%,black_65%,transparent_100%)] sm:h-[26rem] lg:inset-x-[-10%]">
                 {/* Keep the rising mask aligned with the fixed page surface underneath. */}
@@ -1338,217 +1075,57 @@ export default function Page() {
 
           <section
             id="work"
-            ref={workSectionRef}
-            data-scroll-anchor="work"
             className="portfolio-container portfolio-section relative"
           >
-            <div className="mb-8 flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div data-scroll-anchor="work" className="mb-8">
               <div className="max-w-2xl">
                 <SectionLabel index="03" label="Selected Work" />
                 <SplitTextReveal
                   as="h2"
-                  text="A few things I’ve made."
-                  accentText="made."
+                  text="Products I’ve built."
+                  accentText="built."
                   animate={!shouldReduceMotion}
                   triggerOnView
                   className="mt-6 font-display text-[clamp(2.3rem,10vw,5.4rem)] leading-[1.02] tracking-[-0.04em] text-custom-blue sm:mt-8 sm:leading-[0.9]"
                 />
-                <p className="mt-5 text-[0.98rem] leading-relaxed text-custom-blue/65 sm:mt-6 sm:text-[1.05rem]">
-                  A focused set of products where interface quality is backed by
-                  architecture, testing, and honest system boundaries.
-                </p>
-              </div>
-              <div className="hidden items-center gap-3 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-custom-blue/70 md:flex">
-                <span className="h-px w-8 bg-custom-blue/15" />
-                Hover to reveal
               </div>
             </div>
 
             <div className="relative">
               {SHOW_CASE_STUDY_RESTRUCTURING_NOTICE && <CaseStudyRestructuringNotice />}
 
-              <div
-                data-case-study-content
-                className="border-t border-custom-blue/10"
-              >
-                {featuredProjects.map((project, idx) => (
-                  <ProjectListItem
-                    key={project.title}
-                    project={project}
-                    numberLabel={`0${idx + 1}`}
-                    index={idx}
-                    shouldReduceMotion={shouldReduceMotion}
-                    isCompactViewport={isCompactViewport}
-                    setActiveProjectImage={setActiveProjectImage}
-                  />
-                ))}
-
-                {supportingProjects.map((project, idx) => (
-                  <ProjectListItem
-                    key={project.title}
-                    project={project}
-                    numberLabel={String(featuredProjects.length + idx + 1).padStart(2, "0")}
-                    index={featuredProjects.length + idx}
-                    shouldReduceMotion={shouldReduceMotion}
-                    isCompactViewport={isCompactViewport}
-                    setActiveProjectImage={setActiveProjectImage}
-                  />
-                ))}
-
-                {projects.filter((project) => project.caseStudyId === "wild-route").map((project) => (
-                  <ProjectListItem
-                    key={project.title}
-                    project={project}
-                    inProgress
-                    numberLabel={String(featuredProjects.length + supportingProjects.length + 1).padStart(2, "0")}
-                    index={featuredProjects.length + supportingProjects.length}
-                    shouldReduceMotion={shouldReduceMotion}
-                    isCompactViewport={isCompactViewport}
-                    setActiveProjectImage={setActiveProjectImage}
-                  />
-                ))}
-
-                <ProjectListItem
-                  project={comingSoonProject}
-                  statusLabel="GitHub ↗"
-                  inProgress
-                  comingSoon
-                  numberLabel={String(featuredProjects.length + supportingProjects.length + 2).padStart(2, "0")}
-                  index={featuredProjects.length + supportingProjects.length + 1}
-                  shouldReduceMotion={shouldReduceMotion}
-                  isCompactViewport={isCompactViewport}
-                  setActiveProjectImage={setActiveProjectImage}
-                />
-
-                <div className="group relative border-b border-custom-blue/5">
-                  <button
-                    type="button"
-                    aria-controls="legacy-project-list"
-                    aria-expanded={legacyProjectsOpen}
-                    data-cursor-label="Open archive"
-                    data-cursor-label-expanded="Close archive"
-                    data-testid="legacy-projects-toggle"
-                    onClick={() => setLegacyProjectsOpen((isOpen) => !isOpen)}
-                    className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)] gap-4 rounded-none px-0 py-8 text-left transition-colors duration-500 hover:bg-custom-blue/[0.01] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-custom-blue/30 focus-visible:ring-inset sm:rounded-none sm:px-0 sm:py-6 md:grid-cols-[minmax(0,1.15fr)_auto_minmax(0,0.95fr)_auto] md:items-center md:gap-8 md:py-8"
-                  >
-                    <span className="flex w-full items-center justify-between gap-4 md:hidden">
-                      <span className="min-w-0">
-                        <span className="block font-display text-2xl font-medium leading-tight tracking-[-0.02em]">Legacy projects</span>
-                        <span className="mt-2 block text-sm leading-6 text-custom-blue/65">3 earlier case studies</span>
-                      </span>
-                      <ChevronDown aria-hidden="true" className={`h-5 w-5 shrink-0 transition-transform ${legacyProjectsOpen ? "rotate-180" : ""}`} />
-                    </span>
-                    <span className="hidden md:contents">
-                  <span className="flex min-w-0 flex-row items-start gap-3 sm:flex-row sm:items-center sm:gap-8 md:col-span-1">
-                    <span className="font-label min-w-[1.25rem] pt-1 text-[0.62rem] font-bold sm:min-w-[2.5rem] sm:pt-0 text-custom-blue/70">
-                      {String(featuredProjects.length + supportingProjects.length + 3).padStart(2, "0")}
-                    </span>
-                    <span className="flex flex-1 items-center justify-between gap-4">
-                      <span className="min-w-0 font-display text-[clamp(1.7rem,7.5vw,2rem)] leading-[1.05] sm:leading-[1.02] tracking-[-0.02em] text-custom-blue transition-transform duration-500 group-hover:translate-x-0 sm:text-[2.2rem] md:group-hover:translate-x-2 lg:text-[2.8rem]">
-                        Legacy projects
-                      </span>
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-custom-blue/10 transition-all duration-500 group-hover:bg-custom-blue group-hover:text-white md:hidden">
-                        <ChevronDown
-                          className={`h-4 w-4 transition-transform duration-500 ${legacyProjectsOpen ? "rotate-180" : ""}`}
-                        />
-                      </span>
-                    </span>
-                  </span>
-
-                  <span className="flex flex-wrap gap-x-4 gap-y-1 md:col-span-1 md:justify-self-end md:justify-end">
-                    {legacyProjects.map((project) => (
-                      <span
-                        key={project.title}
-                        className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-custom-blue/70 sm:text-[0.58rem] sm:tracking-[0.15em]"
-                      >
-                        {project.title === "European Study Solution"
-                          ? "ESS"
-                          : project.title}
-                      </span>
-                    ))}
-                  </span>
-
-                  <span className="flex items-center justify-between gap-6 md:justify-self-end">
-                    <span className="flex flex-wrap items-center gap-x-3 gap-y-2 text-left md:flex-col md:items-end md:gap-0.5 md:text-right">
-                      <span className="font-label text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-custom-blue/70 sm:text-[0.58rem] sm:tracking-[0.18em]">
-                        Earlier work
-                      </span>
-                      <span className="font-label text-[0.6875rem] font-bold text-custom-blue/70 sm:text-[0.58rem]">
-                        3 case studies
-                      </span>
-                    </span>
-                  </span>
-
-                  <span className="hidden h-10 w-10 items-center justify-center rounded-full border border-custom-blue/10 transition-all duration-500 group-hover:bg-custom-blue group-hover:text-white sm:h-12 sm:w-12 md:flex md:justify-self-end">
-                    <ChevronDown
-                      className={`h-4 w-4 transition-transform duration-500 sm:h-5 sm:w-5 ${legacyProjectsOpen ? "rotate-180" : ""}`}
-                    />
-                  </span>
-
-                    </span>
-                  </button>
-
-                  <div id="legacy-project-list">
-                    <AnimatePresence initial={false}>
-                      {legacyProjectsOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
-                          className="overflow-hidden sm:pl-8"
-                        >
-                          <div className="border-custom-blue/10 sm:border-l sm:pl-6">
-                            {legacyProjects.map((project, idx) => (
-                              <ProjectListItem
-                                key={project.title}
-                                project={project}
-                                numberLabel={`L${idx + 1}`}
-                                index={idx}
-                                shouldReduceMotion={shouldReduceMotion}
-                                isCompactViewport={isCompactViewport}
-                                setActiveProjectImage={setActiveProjectImage}
-                              />
-                            ))}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                </div>
-              </div>
+              <ProjectShowcase reduced={shouldReduceMotion} />
             </div>
           </section>
 
           <section
             id="trajectory"
-            className="relative mx-auto mt-20 w-full max-w-7xl sm:mt-36 lg:mt-48"
+            className="relative mx-auto mt-10 w-full max-w-7xl sm:mt-16"
           >
             <div className="pointer-events-none absolute left-1/2 top-8 h-[40rem] w-[min(48rem,90vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,_rgba(103,217,255,0.14)_0%,_rgba(103,217,255,0.04)_40%,_transparent_75%)] blur-3xl" />
             
             <div className="relative grid gap-6 sm:gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
               {/* Sticky Left Content */}
               <div className="lg:sticky lg:top-32 lg:h-fit lg:pt-4">
-                <SectionLabel index="04" label="Trajectory" />
+                <SectionLabel index="04" label="Background" />
                 <div className="mt-8 space-y-6">
                   <div className="space-y-5">
-                    <h2 className="font-display text-[clamp(2.6rem,12vw,5.6rem)] leading-[0.96] sm:leading-[0.9] tracking-[-0.045em] text-custom-blue">
-                      Design. <br />
-                      Product. <br />
-                      <span className="title-accent">Craft.</span>
+                    <h2 className="font-display text-[clamp(2.5rem,6.1vw,5rem)] leading-[0.96] sm:leading-[0.9] tracking-[-0.045em] text-custom-blue">
+                      How I got <span className="title-accent">here.</span>
                     </h2>
-                    {/* <p className="max-w-md text-[1.02rem] leading-7 text-custom-blue/60">
-                      A compact read of the path from multimedia design in Denmark into product engineering and AI-leaning interface work from Singapore.
-                    </p> */}
+                    <p className="max-w-md text-base leading-7 text-custom-blue/75">
+                      My first UX job was designing tools for indoor maps. Back then,
+                      I handed prototypes to developers. Today I build the interfaces
+                      myself and work on the APIs behind them.
+                    </p>
                   </div>
-{/* 
                   <Link
                     href="/about"
                     className="group inline-flex items-center gap-2 font-label text-[0.72rem] font-medium uppercase tracking-[0.16em] text-custom-blue/72 outline-none transition-colors duration-300 hover:text-custom-blue focus-visible:text-custom-blue focus-visible:underline focus-visible:underline-offset-4"
                   >
                     About me
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link> */}
+                  </Link>
 
                   <div className="mt-10 hidden flex-col gap-6 lg:flex">
                     <div className="relative flex flex-col gap-3">
@@ -1560,19 +1137,19 @@ export default function Page() {
                           <div
                             className={`relative z-10 inline-block h-2.5 w-2.5 rounded-full transition-all duration-300 ${
                               historyActiveIndex === idx
-                                ? "bg-[#67d9ff] opacity-60"
-                                : "bg-[#67d9ff]/20 opacity-60"
+                                ? "bg-[var(--title-accent)]"
+                                : "bg-custom-blue/20"
                             }`}
                           />
                           <button
                             onClick={() => {
                               const el = document.getElementById(`history-item-${idx}`);
-                              el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                              el?.scrollIntoView({ behavior: shouldReduceMotion ? 'instant' : 'smooth', block: 'center' });
                             }}
                             className="font-label text-left text-[0.7rem] font-medium uppercase tracking-[0.16em] transition-all duration-300"
                             style={{
-                              opacity: historyActiveIndex === idx ? 1 : 0.28,
-                              color: `rgba(17, 27, 40, ${historyActiveIndex === idx ? 1 : 0.3})`,
+                              opacity: historyActiveIndex === idx ? 1 : 0.72,
+                              color: historyActiveIndex === idx ? "var(--title-accent)" : "var(--color-custom-blue)",
                             }}
                           >
                             {item.company}
@@ -1585,7 +1162,7 @@ export default function Page() {
               </div>
 
               {/* Scrolling History List */}
-              <div className="relative space-y-6 py-0 sm:snap-y sm:snap-proximity sm:space-y-16 sm:py-10 lg:py-[20vh]">
+              <div className="relative lg:pt-4">
                 {history.map((item, index) => (
                   <HistoryItemComponent
                     key={`${item.company}-${item.time.start}`}
@@ -1616,9 +1193,9 @@ export default function Page() {
                     Say hi!
                   </h2>
                   <p className="mt-5 max-w-2xl text-base leading-7 text-white/80 sm:text-[1.05rem] sm:leading-8">
-                    If you want to talk about a project, share feedback, or
-                    just introduce yourself, send a note. I read everything
-                    myself and usually reply within a day.
+                    I’d like to hear about roles where I can work with customers,
+                    shape product decisions and stay close to the engineering.
+                    I’m especially interested in enterprise software and financial technology.
                   </p>
                 </div>
                 <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 self-end">
@@ -1674,42 +1251,6 @@ export default function Page() {
         <HomeIntro onExitStart={startIntroExit} onComplete={finishIntro} />
       )}
 
-      <AnimatePresence>
-        {activeProjectImage && !isCompactViewport && (
-          <motion.div
-            className="pointer-events-none fixed z-[100] h-[11rem] w-[16rem] overflow-hidden rounded-[1.35rem] border-[1px] border-white/20 bg-white shadow-[0_24px_70px_rgba(0,0,0,0.3)] backdrop-blur-2xl md:h-[14rem] md:w-[22rem]"
-            style={{
-              left: mouseXSpring,
-              top: mouseYSpring,
-              x: 18,
-              y: 18,
-            }}
-            initial={{ scale: 0.8, opacity: 0, rotate: 0 }}
-            animate={{ scale: 1, opacity: 1, rotate: 0 }}
-            exit={{ scale: 0.8, opacity: 0, rotate: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="relative h-full w-full">
-              {activeProjectImage === projects.find(project => project.caseStudyId === "endless-activity")?.image ? <EndlessActivityPreview /> : (
-              <Image
-                src={activeProjectImage}
-                alt="Project preview"
-                fill
-                sizes="(max-width: 767px) 16rem, 22rem"
-                className="object-cover"
-                priority
-              />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-              <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center">
-                <span className="font-label rounded-full bg-white/20 px-2 py-0.75 text-[0.5rem] font-medium uppercase tracking-[0.14em] text-white shadow-[0_8px_32px_rgba(0,0,0,0.1)] backdrop-blur-md">
-                  View project
-                </span>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

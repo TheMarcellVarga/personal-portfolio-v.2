@@ -4,7 +4,7 @@ import { roleTitle, siteName } from "../seo";
 const title = "About";
 const socialTitle = `About Marcell Varga | ${roleTitle}`;
 const description =
-  "Meet Marcell Varga, a Singapore-based UX and frontend engineer who brings product judgment into React, TypeScript, design systems, and trustworthy AI workflows.";
+  "Meet Marcell Varga, a Hungarian designer and engineer based in Singapore, and see how his interests in travel and financial markets shape his projects.";
 
 export const metadata: Metadata = {
   title,

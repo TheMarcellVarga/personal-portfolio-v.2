@@ -101,7 +101,7 @@ export function createExpertiseScene(
       const bar = box(root, 0.28, 1, 0.16, i % 2 === 0 ? clay : ink, -0.56 + i * 0.44, 0, 0.2);
       bars.push(bar);
     }
-  } else {
+  } else if (kind === "ai") {
     const documents = new THREE.Group();
     documents.position.set(-1.6, 0, 0);
     const back = box(documents, 0.9, 1.08, 0.12, blue, -0.12, 0.09, -0.14);
@@ -144,18 +144,30 @@ export function createExpertiseScene(
   let frame: number | null = null;
   let reportedReady = false;
   let needsRender = true;
+  let time = 0;
+  let lastFrame = 0;
+  const pointer = new THREE.Vector2();
+  const tilt = new THREE.Vector2();
+  function trackPointer(event: PointerEvent) {
+    if (reduceMotion || event.pointerType === "touch") return;
+    const rect = canvas.getBoundingClientRect();
+    pointer.set((event.clientX - rect.left) / rect.width - .5, (event.clientY - rect.top) / rect.height - .5);
+  }
+  const resetPointer = () => { pointer.set(0, 0); };
+  canvas.addEventListener("pointermove", trackPointer);
+  canvas.addEventListener("pointerleave", resetPointer);
 
-  // Scroll drives assembly; render only when the scene changes.
+  // Scroll assembles the models. Pointer tilt and idle movement share the same clock.
   function render() {
     if (renderer.getContext().isContextLost()) return;
     const phase = reduceMotion ? 1 : THREE.MathUtils.smoothstep(progress, 0, 1);
-    const time = 0;
-    const drift = 0;
+    const drift = reduceMotion ? 0 : 1;
+    tilt.lerp(pointer, 0.12);
     const offset = kind === "ux" ? 0 : kind === "frontend" ? 1.7 : 3.2;
-    root.position.y = Math.sin(time * 0.6 + offset) * 0.035 * drift;
+    root.position.y = Math.sin(time * 0.6 + offset) * 0.06 * drift;
     root.rotation.set(
-      THREE.MathUtils.lerp(0.18, -0.08, phase) + Math.sin(time * 0.45 + offset) * 0.012 * drift,
-      THREE.MathUtils.lerp(0.48, -0.16, phase) + Math.sin(time * 0.35 + offset) * 0.02 * drift,
+      THREE.MathUtils.lerp(0.18, -0.08, phase) + (Math.sin(time * 0.55 + offset) * 0.045 + tilt.y * 0.45) * drift,
+      THREE.MathUtils.lerp(0.48, -0.16, phase) + (Math.sin(time * 0.5 + offset) * 0.09 + tilt.x * 0.6) * drift,
       THREE.MathUtils.lerp(-0.09, -0.035, phase) + Math.sin(time * 0.5 + offset) * 0.007 * drift,
     );
 
@@ -212,13 +224,16 @@ export function createExpertiseScene(
 
   const requestRender = () => {
     if (!active || frame !== null) return;
-    frame = requestAnimationFrame(() => {
+    frame = requestAnimationFrame((now) => {
       frame = null;
       if (!active || renderer.getContext().isContextLost()) return;
-      if (needsRender) {
+      if (needsRender || (!reduceMotion && now - lastFrame >= 1000 / 30 - 1)) {
+        if (!reduceMotion) time += Math.min((now - lastFrame) / 1000, 0.05);
+        lastFrame = now;
         needsRender = false;
         render();
       }
+      if (!reduceMotion) requestRender();
     });
   };
   const invalidate = () => {
@@ -264,6 +279,8 @@ export function createExpertiseScene(
     },
     dispose() {
       if (frame !== null) cancelAnimationFrame(frame);
+      canvas.removeEventListener("pointermove", trackPointer);
+      canvas.removeEventListener("pointerleave", resetPointer);
       canvas.removeEventListener("webglcontextrestored", contextRestored);
       const geometries = new Set<THREE.BufferGeometry>();
       const materials = new Set<THREE.Material>([clay, ink, cream, blue]);
