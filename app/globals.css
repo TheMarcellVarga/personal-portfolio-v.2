@@ -834,7 +834,9 @@
   .aperture-meta div:first-child { width: 100%; }
   .aperture-selector button { flex: 1 1 40%; justify-content: flex-start; font-size: .875rem; }
   .aperture-introduction .page-title { font-size: clamp(2.3rem, 8.5vw, 3rem); }
-  .aperture-product-selector button { flex: 1 0 auto; justify-content: center; padding-inline: .65rem; }
+  .aperture-product-selector { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .aperture-product-selector button { justify-content: center; padding-inline: .25rem; }
+  .aperture-walkthrough .grid-cols-3 .aperture-screen-frame { border-radius: .6rem; }
   .aperture-release, .aperture-evidence-expanded { grid-template-columns: 1fr; gap: 2rem; }
   .aperture-architecture { grid-template-columns: 1fr; gap: 2.5rem; }
   .aperture-architecture svg { left: 0; top: auto; bottom: -1.8rem; transform: rotate(90deg); }

@@ -3,7 +3,7 @@ import { siteName } from "../../seo";
 
 const title = "Aperture Financial Intelligence Case Study";
 const description =
-  "A Marcell Varga case study in simplifying a financial research workspace: provider-backed markets, portfolio review, contribution-only planning, private research, and verified local workflows.";
+  "How Marcell Varga redesigned Aperture with an interactive globe, a savings calculator and responsive tools for reviewing market data and holdings.";
 
 export const metadata: Metadata = {
   title,
@@ -19,10 +19,10 @@ export const metadata: Metadata = {
     type: "article",
     images: [
       {
-        url: "/images/ai-finance/aperture-guided-overview.jpg",
-        width: 1440,
-        height: 810,
-        alt: "Aperture Financial Intelligence product interface",
+        url: "/images/ai-finance/december/Aperture.webp",
+        width: 1920,
+        height: 1200,
+        alt: "Aperture Financial Intelligence homepage with six city clocks and a globe centred on Singapore",
       },
     ],
   },

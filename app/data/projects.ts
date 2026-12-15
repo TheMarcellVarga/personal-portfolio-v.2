@@ -41,15 +41,15 @@ export const projects: Project[] = [
   {
     title: "Aperture Financial Intelligence",
     titleAccent: "Intelligence",
-    subTitle: "Markets, holdings, and goal scenarios in one focused workspace",
+    subTitle: "Global markets, personal holdings and a savings planner",
     date: "2026",
     description:
       "A financial research workspace I designed, built, and use myself to bring portfolios, market context, source material, and scenario planning into one place.",
     highlight:
-      "A simplified five-destination workspace with provider-backed markets, contribution-only planning, private research, and verified local data flows.",
+      "I built a globe with six city clocks and a savings planner visitors can try before opening a private portfolio.",
     skills: ["Product strategy", "Next.js", "Go", "Trustworthy AI"],
     link: "/ai-finance",
-    image: "/images/ai-finance/aperture-home-2026.jpg",
+    image: "/images/ai-finance/december/Aperture.webp",
     category: "Fintech systems + trustworthy AI",
     backgroundClass:
       "bg-[radial-gradient(circle_at_top_right,_rgba(103,232,249,0.3),_transparent_28%),linear-gradient(155deg,_#071112_0%,_#111820_52%,_#1f1a16_100%)]",
