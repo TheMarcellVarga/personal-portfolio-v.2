@@ -517,10 +517,10 @@ test("Focusin case study connects native product judgment to verified engineerin
   await page.goto("/focusin");
 
   await expect(page.getByRole("heading", { name: "Focusin", exact: true })).toBeVisible();
-  await expect(page.getByText("58 deterministic tests passed", { exact: true })).toBeVisible();
+  await expect(page.getByText("Local build verified", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Verification", exact: true })).toBeVisible();
   await expect(page.getByAltText(/Focusin’s native popover moving from a focus interval/i)).toBeVisible();
-  await expect(page.getByRole("heading", { name: "November interface changes" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Designing for a glance" })).toBeVisible();
   await page.getByText("Verification evidence and release boundaries", { exact: true }).click();
   await expect(page.getByText(/No signed release candidate, installable external beta/i)).toBeVisible();
 });

@@ -152,19 +152,19 @@ export const caseStudies: Record<CaseStudyRecord["id"], CaseStudyRecord> = {
       "Help desk workers move from a focus interval into a useful micro-break without adding a dashboard, an account, or another decision at the moment their attention is already depleted.",
     user: "Mac-based desk workers who notice stiffness, fatigue, scattered attention, or anxiety and want a small, optional reset that stays close to their current task.",
     decisions: [
-      "Reduced the popover to one status, one suggestion, and clear actions; removed duplicate controls, progress displays, and beta-only UI. Active-break selectors and unsupported local integrations expose explicit disabled states.",
+      "Paired the countdown with an orbit and five labeled expressions. During a break, the controls collapse into a locked summary so the instruction has more room.",
       "Persisted wall-clock deadlines instead of countdown ticks so focus and break state reconcile after sleep, relaunch, clock changes, and delayed timers.",
       "Separated non-negotiable safety preferences from softer state, duration, and same-day novelty matching through a documented fallback order.",
       "Bundled a versioned, human-reviewed activity catalog instead of introducing remote generation, accounts, or runtime networking.",
       "Kept notification and login-item services outside the local state core so platform denial never blocks the focus-and-break loop.",
     ],
     verification: [
-      "Fifty-eight deterministic tests pass, covering lifecycle, persistence, quiet hours, recommendation policy, catalog validation, permissions, active-break identity, immediate hard-filter updates, and no-activity focus recovery. Local validation and the app build also pass.",
+      "The local build and catalog checks passed. All 61 test methods passed in a temporary Swift runner, including the last second of focus, a four-hour interval and a restored break.",
       "Twenty-one bundled activities pass state, duration, safety, and default-filter coverage validation, with named human content approval for version 0.1.0 (1).",
-      "November native view checks covered break start, finish, skip, Return-key activation, all three Settings tabs, disabled selectors and login-item control, light/dark appearance, and larger-text dark layout. A temporary window host exposed the actual SwiftUI views to automation; this does not verify exact menu-bar opening. Earlier July/September screenshots remain historical engineering evidence.",
+      "I checked all six popover states and three Settings tabs in light and dark. In a temporary native window I tested selection, shuffle, Return, Finish Break, Skip and the menu bar preview.",
     ],
     limitations: [
-      "The November local build and test rerun passed after correcting the privacy manifest to property-list format. Launch at login is intentionally disabled in Debug/local builds. No signed release candidate, installable external beta, TestFlight build, or App Store listing is evidenced.",
+      "SwiftPM could not link the manifest and XCTest was unavailable on the local toolchain. A standard Xcode test run remains open. No signed release candidate, installable external beta, TestFlight build or App Store listing is available.",
       "Exact menu-bar opening, full keyboard traversal, VoiceOver speech, display accommodations beyond the recorded smoke checks, and signed-candidate notification, login-item, lifecycle, upgrade, and final-media checks remain open.",
       "The five-to-eight-person beta has not run, so the case study makes no usability, satisfaction, or real-world recommendation-quality claim.",
     ],

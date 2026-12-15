@@ -36,11 +36,12 @@ for (const width of [1440, 390, 320]) {
     await scenarios.getByRole("button", { name: "Preferences changed" }).click();
     await expect(page.locator("#focusin-recovery-result")).toContainText("current activity and deadline stay fixed");
     await scenarios.getByRole("button", { name: "No activity", exact: true }).click();
-    await expect(page.locator("#focusin-recovery-result")).toContainText("Start Focus replaces shuffle");
-    await expect(page.locator(".aperture-hero figcaption")).toContainText("predate the November simplification");
+    await expect(page.locator("#focusin-recovery-result")).toContainText("Start Focus lets you resume work");
+    await expect(page.locator(".aperture-hero figcaption")).toContainText("Native SwiftUI development preview, December 2026");
     const disclosure = page.locator(".aperture-evidence-details");
     await disclosure.locator("summary").click();
-    await expect(disclosure).toContainText("Fifty-eight deterministic tests");
+    await expect(disclosure).toContainText("All 61 test methods passed in a temporary Swift runner");
+    await expect(disclosure).toContainText("XCTest was unavailable");
     await expect(disclosure).toContainText("beta has not run");
     await disclosure.locator("summary").click();
     await expect(disclosure).not.toHaveAttribute("open");

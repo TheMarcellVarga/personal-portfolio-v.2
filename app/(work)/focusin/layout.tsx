@@ -3,7 +3,7 @@ import { siteName } from "../../seo";
 
 const title = "Focusin Case Study";
 const description =
-  "A Marcell Varga case study for a local-first native macOS focus-and-reset utility, covering product judgment, state architecture, curated recommendations, accessibility, and release evidence.";
+  "How Marcell Varga designed and built Focusin, a private macOS menu bar timer that suggests one practical break based on how you feel and how much time you have.";
 
 export const metadata: Metadata = {
   title,
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/focusin/focusin-loop-hero.webp",
-        width: 2400,
-        height: 1350,
+        width: 2048,
+        height: 1280,
         alt: "Focusin moving from a focus interval into an active micro-break",
       },
     ],
