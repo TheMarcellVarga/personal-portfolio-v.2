@@ -18,16 +18,14 @@ export default function WildRouteCaseStudy() {
             <PageIntro
               eyebrow="Project / Case study"
               title={<>Wild <span className="title-accent">Route</span></>}
-              description="Compare multi-stop itineraries from a plain-language trip brief."
+              description="How I fit a trip brief, route preferences and a globe into one laptop screen."
             />
             <div className="mt-7">
               <Screen
-                src="/images/wild-route/planner-globe-november-2026.jpg"
+                src="/images/wild-route/planner-desktop-december-2026.jpg"
                 alt="Wild Route ranked planner showing a round-trip route on the interactive globe, demo data label, and Google Flights link"
-                width={1447}
-                height={741}
                 preload
-                caption="November 2026 local build. The globe shows the selected itinerary beside ranked routes and a Google Flights link. An ordered journey view is available if WebGL fails."
+                caption="December 2026 local build. Four options for a 12-day trip from Singapore. An ordered journey view is available if WebGL fails."
               />
             </div>
             <dl className="aperture-meta">
@@ -36,24 +34,53 @@ export default function WildRouteCaseStudy() {
               <div><dt>Status</dt><dd data-case-study-status="wild-route">Live public demo</dd></div>
             </dl>
             <Link href={demo} target="_blank" rel="noreferrer" className="portfolio-button">Open public demo <ArrowUpRight aria-hidden="true" size={16} /></Link>
-            <p className="mt-3 text-sm leading-6 text-custom-blue/75">The public demo is an earlier release. The globe and route-specific flight link shown here are from the local build.</p>
+            <p className="mt-3 text-sm leading-6 text-custom-blue/75">The public demo is an earlier release. The screenshots show the December redesign.</p>
           </section>
 
           <section className="portfolio-section">
-            <h2 className="section-heading mb-8">From trip brief to share link</h2>
+            <h2 className="section-heading mb-5">Keeping the brief in sight</h2>
+            <p className="mb-8 max-w-[65ch] leading-7 text-custom-blue/80">
+              On a laptop, the first planner made me scroll to reach Trip preferences. Opening it pushed the controls even further down. I moved those settings into the space occupied by the globe so I could check each choice against the original brief.
+            </p>
             <div className="grid items-start gap-8 lg:grid-cols-2">
               <Screen
-                src="/images/wild-route/compose-november-2026.jpg"
-                alt="Wild Route composer with the Singapore travel brief and editable journey constraints"
-                caption="The brief starts as one text field. Trip preferences lets travelers specify origin, duration, stop count and route shape."
+                src="/images/wild-route/compose-december-2026.jpg"
+                alt="Wild Route composer with the Singapore travel brief beside a globe and three sample trips"
+                caption="Start with a sentence or edit a sample trip. The button to generate routes stays visible alongside the examples."
               />
               <Screen
-                src="/images/wild-route/share-november-2026.jpg"
-                alt="Wild Route public route preview showing the journey breakdown and external booking boundary"
-                caption="A shared link contains the route and planning estimates. The original prompt stays private."
+                src="/images/wild-route/preferences-december-2026.jpg"
+                alt="Trip preferences replacing the globe while the Singapore brief stays in place"
+                caption="Set a stop limit, budget or departure date. Done brings back the globe and returns keyboard focus to Trip preferences."
               />
             </div>
-            <p className="mt-7 max-w-[62ch] leading-7 text-custom-blue/75">The selected route opens in Google Flights with its stops filled in. Travelers confirm dates, availability and prices there.</p>
+          </section>
+
+          <section className="portfolio-section grid items-center gap-8 lg:grid-cols-2">
+            <div className="max-w-[56ch]">
+              <h2 className="section-heading mb-5">What does a 75% fit mean?</h2>
+              <div className="space-y-5 leading-7 text-custom-blue/80">
+                <p>For a traveler leaving Singapore who wanted hiking and one meaningful stop, Wild Route ranked Chiang Mai and Da Nang first. The route matched both hiking and crypto-friendly towns at a manageable pace. My scoring rule lowered the fit from 85% to 75% because the planner used sample data. It says nothing about seat availability.</p>
+                <p>On a phone, I put the ranked options above the globe so travelers can compare stops immediately. A friend opening the shared link sees the journey in travel order, without the private brief.</p>
+                <p>The selected route opens in Google Flights with its stops filled in. Travelers confirm dates, availability and prices there.</p>
+              </div>
+            </div>
+            <div className="mx-auto grid w-full max-w-[580px] grid-cols-2 gap-3 sm:gap-6">
+              <Screen
+                src="/images/wild-route/planner-mobile-december-2026.jpg"
+                alt="Mobile route comparison with Chiang Mai and Da Nang ranked first"
+                width={390}
+                height={844}
+                caption="The traveler compares four routes."
+              />
+              <Screen
+                src="/images/wild-route/share-mobile-december-2026.jpg"
+                alt="Shared itinerary listing Singapore, Chiang Mai and Da Nang in travel order"
+                width={390}
+                height={844}
+                caption="A friend opens the chosen itinerary."
+              />
+            </div>
           </section>
 
           <section data-case-study-evidence="wild-route" className="pb-[var(--section-space)]">

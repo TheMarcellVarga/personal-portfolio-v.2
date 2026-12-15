@@ -84,12 +84,12 @@ export const projects: Project[] = [
     subTitle: "Prompt-first route planning for adventure travelers",
     date: "2026",
     description:
-      "A deployed prompt-first travel planner that turns a rough adventure brief into ranked multi-stop routes with visible reasoning, estimates, and booking boundaries.",
+      "Write a trip brief, compare ranked routes on a globe and share an itinerary with a travel partner.",
     highlight:
-      "An end-to-end product-engineering case study spanning interaction design, deterministic route logic, secure data boundaries, accessibility, testing, and a serverless production repair.",
+      "I redesigned the desktop planner to fit on one screen and built share links that keep the original brief private.",
     skills: ["Next.js", "TypeScript", "Supabase RLS", "Stripe", "Playwright"],
     link: "/wild-route",
-    image: "/images/wild-route/home-november-2026.jpg",
+    image: "/images/wild-route/home-desktop-december-2026.jpg",
     category: "Product engineering + applied AI UX",
     backgroundClass:
       "bg-[radial-gradient(circle_at_top_right,_rgba(214,255,64,0.32),_transparent_28%),linear-gradient(160deg,_#192018_0%,_#59634f_52%,_#d9ddd0_100%)]",

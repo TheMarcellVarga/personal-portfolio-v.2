@@ -3,7 +3,7 @@ import { siteName } from "../../seo";
 
 const title = "Wild Route Case Study";
 const description =
-  "A deployed product-engineering case study by Marcell Varga: prompt-first route planning, deterministic reasoning, secure save/share boundaries, accessibility, testing, and a serverless production repair.";
+  "How Marcell Varga redesigned Wild Route to fit trip planning on one laptop screen, compare ranked itineraries and share a route without exposing the original brief.";
 
 export const metadata: Metadata = {
   title,
@@ -19,10 +19,10 @@ export const metadata: Metadata = {
     type: "article",
     images: [
       {
-        url: "/images/wild-route/home-november-2026.jpg",
+        url: "/images/wild-route/home-desktop-december-2026.jpg",
         width: 1440,
         height: 900,
-        alt: "Wild Route travel planning interface",
+        alt: "Wild Route homepage overlooking the mountains of Madeira",
       },
     ],
   },

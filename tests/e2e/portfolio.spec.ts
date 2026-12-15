@@ -490,8 +490,8 @@ test("Wild Route case study connects the journey to inspectable evidence", async
   const disclosure = page.locator("details").filter({ hasText: "Explore verification and current limits" });
   await expect(disclosure).not.toHaveAttribute("open");
   await disclosure.locator("summary").click();
-  await expect(page.getByText(/121 Vitest cases passed locally/i)).toBeVisible();
-  await expect(page.getByText(/earlier November pass covered 24 Chromium checks/i)).toBeVisible();
+  await expect(page.getByText(/171 Vitest cases passed locally/i)).toBeVisible();
+  await expect(page.getByText(/31 Chromium checks passed/i)).toBeVisible();
   await expect(page.getByText(/deterministic route generation and sample planning data/i)).toBeVisible();
   await disclosure.locator("summary").click();
   await expect(disclosure).not.toHaveAttribute("open");
