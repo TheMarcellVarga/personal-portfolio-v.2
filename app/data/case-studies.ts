@@ -66,7 +66,7 @@ export const caseStudies: Record<CaseStudyRecord["id"], CaseStudyRecord> = {
       "A cold start through npm run dev launched the API, web app, and persistent worker on conflict-free ports without resetting existing data. Startup also rejected ports owned by unrelated projects.",
     ],
     limitations: [
-      "The December redesign runs locally. The earlier public preview requires sign-in for holdings and has document research disabled. I verified the private document worker locally.",
+      "The public demo includes the globe and savings planner. Holdings require sign-in. I verified the private document worker locally only.",
       "External model calls remain disabled by default; verified planning and research paths use deterministic calculations or generation, not a live paid model.",
       "Paid subscriptions, account-wide export, email alerts, and the older risk-report generation/save action are disabled in the current preview.",
       "Private workflows require sign-in, configured services, and user-supplied holdings or source material. Browser and live integration checks do not constitute a complete production-readiness audit.",

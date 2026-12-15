@@ -19,21 +19,21 @@ const walkthrough = [
     title: "Give visitors a reason to explore before signing in.",
     body: "My original homepage showed a photo and asked people to open a private workspace. I replaced the photo with a globe that turns to six financial centres and put a working savings calculator one click away.",
     images: [{ src: `${captures}/Aperture.webp`, width: 1920, height: 1200, alt: "Aperture homepage with Singapore selected on the globe and six local clocks" }],
-    caption: "December 2026 local build. I drew the globe in Canvas using Natural Earth data. The clocks show local time, not exchange hours.",
+    caption: "December 2026 web redesign. I drew the globe in Canvas using Natural Earth data. The clocks show local time, not exchange hours.",
   },
   {
     label: "Planner",
     title: "Show what the monthly habit adds up to.",
     body: "Starting with $12,500 and adding $650 a month for ten years leaves a $9,500 gap to a $100,000 goal. I made the starting balance, deposits and timeline adjustable so people can see which change closes the gap.",
     images: [{ src: `${captures}/Planner.webp`, width: 1920, height: 1200, alt: "Aperture planner showing a $90,500 balance against a $100,000 target" }],
-    caption: "December 2026 local build. Illustrative USD amounts, 0% return, no fees or inflation adjustment. For education only.",
+    caption: "December 2026 web redesign. Illustrative USD amounts, 0% return, no fees or inflation adjustment. For education only.",
   },
   {
     label: "Learn",
     title: "Track what you’ve studied.",
     body: "I moved the next lesson and its reading time above the curriculum. The progress strip records completed lessons, and the practice links take people directly to labs, their journal and reviews.",
     images: [{ src: `${captures}/Learn.webp`, width: 1920, height: 1200, alt: "Aperture education workspace showing the next lesson, progress across 18 lessons and practice tools" }],
-    caption: "December 2026 local build. Progress is saved in the browser for each account.",
+    caption: "December 2026 web redesign. Progress is saved in the browser for each account.",
   },
   {
     label: "Mobile",
@@ -121,7 +121,7 @@ export default function ApertureCaseStudy() {
               <div><dt>Status</dt><dd data-case-study-status="aperture">{project.status}</dd></div>
             </dl>
             <Link href={apertureDemoUrl} target="_blank" rel="noreferrer" className="portfolio-button">
-              Visit earlier web preview <ArrowUpRight size={16} aria-hidden="true" />
+              Visit live demo <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </section>
 
@@ -139,8 +139,8 @@ export default function ApertureCaseStudy() {
                   <p>I tested the clocks, keyboard controls, planner and sign-in redirect in Chromium and WebKit. The local run passed 50 automated tests and all 40 research evaluation cases.</p>
                 </div>
                 <div>
-                  <h3>Earlier release</h3>
-                  <p>The live link opens the previous design. In November, <strong>20 focused checks passed</strong> locally. Separate integration checks covered portfolio creation and blocked access from a second account.</p>
+                  <h3>Portfolio access</h3>
+                  <p>The globe and planner are open to visitors. Holdings require sign-in. In November, <strong>20 focused checks passed</strong> locally. Separate integration checks covered portfolio creation and blocked access from a second account.</p>
                 </div>
               </div>
               <details className="aperture-evidence-details">
