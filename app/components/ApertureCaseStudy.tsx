@@ -49,16 +49,16 @@ const walkthrough = [
   {
     label: "Markets",
     title: "Put data freshness beside the price.",
-    body: "I put the table first and made geography optional. In December I also moved mobile filters into visible rows and separated an unavailable feed from a search with no matches.",
-    images: [{ src: "/images/ai-finance/aperture-markets-current.jpg", width: 1511, height: 741, alt: "Aperture cross-market monitor showing provider data, filters and research controls" }],
-    caption: "Earlier interface, 6 November 2026. All market figures are historical.",
+    body: "I put the update time above the market table and tucked the map behind a toggle. On mobile, filters stay visible so readers can tell an empty search from an unavailable feed.",
+    images: [{ src: `${captures}/Markets.webp`, width: 1920, height: 1200, alt: "Aperture cross-market monitor showing provider data, filters and research controls" }],
+    caption: "December 2026 snapshot of public market data. Prices and signals reflect the time of capture.",
   },
   {
     label: "Portfolio",
     title: "Distinguish an empty portfolio from an outage.",
     body: "A new portfolio opens with the first holding form. Returning users see their positions first. If the service is unavailable, editing pauses and Refresh offers a retry. Missing price changes display as N/A.",
-    images: [{ src: "/images/ai-finance/aperture-portfolio.jpg", width: 1280, height: 819, alt: "Aperture portfolio illustration showing holdings and allocation" }],
-    caption: "Earlier layout illustration with historical ETF values. The December changes are described alongside it.",
+    images: [{ src: `${captures}/Portfolio.webp`, width: 1920, height: 1200, alt: "Aperture portfolio illustration showing the form for adding a first holding" }],
+    caption: "December 2026. The first holding form opens before any positions have been added.",
   },
 ] as const;
 
