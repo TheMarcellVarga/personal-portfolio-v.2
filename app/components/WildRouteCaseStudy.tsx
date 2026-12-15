@@ -18,14 +18,14 @@ export default function WildRouteCaseStudy() {
             <PageIntro
               eyebrow="Project / Case study"
               title={<>Wild <span className="title-accent">Route</span></>}
-              description="How I fit a trip brief, route preferences and a globe into one laptop screen."
+              description="A travel planner that keeps the brief, ranked routes and globe on one laptop screen."
             />
             <div className="mt-7">
               <Screen
                 src="/images/wild-route/planner-desktop-december-2026.jpg"
                 alt="Wild Route ranked planner showing a round-trip route on the interactive globe, demo data label, and Google Flights link"
                 preload
-                caption="December 2026 local build. Four options for a 12-day trip from Singapore. An ordered journey view is available if WebGL fails."
+                caption="December 2026 local build. I kept the brief editable beside four ranked options so travelers can adjust a 12-day trip from Singapore without leaving the results. An ordered journey view is available if WebGL fails."
               />
             </div>
             <dl className="aperture-meta">
@@ -40,18 +40,18 @@ export default function WildRouteCaseStudy() {
           <section className="portfolio-section">
             <h2 className="section-heading mb-5">Keeping the brief in sight</h2>
             <p className="mb-8 max-w-[65ch] leading-7 text-custom-blue/80">
-              On a laptop, the first planner made me scroll to reach Trip preferences. Opening it pushed the controls even further down. I moved those settings into the space occupied by the globe so I could check each choice against the original brief.
+              On my laptop, I had to scroll just to reach Trip preferences. I moved the settings into the space occupied by the globe. Now I can check the stop limit, dates and budget against what I wrote, with the brief and the action buttons still in view.
             </p>
             <div className="grid items-start gap-8 lg:grid-cols-2">
               <Screen
                 src="/images/wild-route/compose-december-2026.jpg"
                 alt="Wild Route composer with the Singapore travel brief beside a globe and three sample trips"
-                caption="Start with a sentence or edit a sample trip. The button to generate routes stays visible alongside the examples."
+                caption="The brief expands to fill the available space. Its bottom edge lines up with the sample trips, even on a short laptop screen."
               />
               <Screen
                 src="/images/wild-route/preferences-december-2026.jpg"
                 alt="Trip preferences replacing the globe while the Singapore brief stays in place"
-                caption="Set a stop limit, budget or departure date. Done brings back the globe and returns keyboard focus to Trip preferences."
+                caption="I used a lime outline for selections and a solid fill for primary actions. Done restores the globe and returns keyboard focus to Trip preferences."
               />
             </div>
           </section>
@@ -60,7 +60,7 @@ export default function WildRouteCaseStudy() {
             <div className="max-w-[56ch]">
               <h2 className="section-heading mb-5">What does a 75% fit mean?</h2>
               <div className="space-y-5 leading-7 text-custom-blue/80">
-                <p>For a traveler leaving Singapore who wanted hiking and one meaningful stop, Wild Route ranked Chiang Mai and Da Nang first. The route matched both hiking and crypto-friendly towns at a manageable pace. My scoring rule lowered the fit from 85% to 75% because the planner used sample data. It says nothing about seat availability.</p>
+                <p>I asked for hiking, crypto-friendly towns and one stop on a trip from Singapore. Wild Route ranked Chiang Mai and Da Nang first. The route matched both interests and passed the planner’s pace check. My scoring rule lowered the fit from 85% to 75% because the planner used sample data. It says nothing about seat availability.</p>
                 <p>On a phone, I put the ranked options above the globe so travelers can compare stops immediately. A friend opening the shared link sees the journey in travel order, without the private brief.</p>
                 <p>The selected route opens in Google Flights with its stops filled in. Travelers confirm dates, availability and prices there.</p>
               </div>
