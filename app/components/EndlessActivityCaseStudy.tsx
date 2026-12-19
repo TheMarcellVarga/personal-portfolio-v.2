@@ -1,8 +1,9 @@
 "use client";
 
+import styles from "./EndlessActivityCaseStudy.module.css";
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Moon, Sun, Type } from "lucide-react";
 import { motion } from "framer-motion";
 import { caseStudies } from "../data/case-studies";
 import { captures, heroScreens, media } from "../data/endless-activity";
@@ -57,7 +58,7 @@ export default function EndlessActivityCaseStudy() {
   return (
     <PortfolioShell className="case-study-page aperture-case endless-case" activeSection="Work" backLink={{ href: "/#work", label: "Back to work" }}>
       <main id="main-content" className="portfolio-main page-gutter">
-        <div className="portfolio-container">
+        <div className={`portfolio-container ${styles.story}`}>
           <section aria-label="Project introduction" className="endless-introduction">
             <PageIntro eyebrow="Project / Case study" title={<>Endless <span className="title-accent">Activity</span></>} description="I built an offline iPhone deck for the moment you have time to spare and no idea what to do. Each swipe starts with one illustrated suggestion." />
             <figure className="endless-hero">
@@ -83,26 +84,35 @@ export default function EndlessActivityCaseStudy() {
 
           <section id="endless-product" className="portfolio-section" data-case-study-evidence="endless-activity">
             <h2 className="section-heading mb-7">Discover, save and filter</h2>
-            <div role="group" aria-label="Endless Activity walkthrough stages" className="aperture-selector">
-              {screens.map((item, index) => <button key={item.label} type="button" aria-pressed={activeScreen === index} aria-controls="endless-screen" onClick={() => setActiveScreen(index)}>{item.label}</button>)}
-            </div>
-            <div className="endless-settings">
-              <div role="group" aria-label="Simulator appearance">
-                {(["light", "dark"] as const).map(value => (
-                  <button type="button" key={value} aria-pressed={mode === value}
-                    aria-controls="endless-screen" onClick={() => setMode(value)}>
-                    {value === "light" ? "Light" : "Dark"}
+            <div className={styles.toolbar}>
+              <div role="group" aria-label="Endless Activity walkthrough stages" className={styles.stages}>
+                {screens.map((item, index) => (
+                  <button key={item.label} type="button" aria-pressed={activeScreen === index}
+                    aria-controls="endless-screen" onClick={() => setActiveScreen(index)}>
+                    {item.label}
                   </button>
                 ))}
               </div>
-              <label>
-                <input type="checkbox" checked={largeText} onChange={event => setLargeText(event.target.checked)} />
-                Largest text
-              </label>
+              <div className={styles.settings}>
+                <div role="group" aria-label="Simulator appearance" className={styles.appearance}>
+                  {(["light", "dark"] as const).map(value => (
+                    <button type="button" key={value} aria-pressed={mode === value}
+                      aria-controls="endless-screen" onClick={() => setMode(value)}>
+                      {value === "light" ? <Sun aria-hidden size={16} /> : <Moon aria-hidden size={16} />}
+                      {value === "light" ? "Light" : "Dark"}
+                    </button>
+                  ))}
+                </div>
+                <button type="button" aria-pressed={largeText} aria-controls="endless-screen"
+                  onClick={() => setLargeText(current => !current)}>
+                  <Type aria-hidden size={16} />
+                  Largest text
+                </button>
+              </div>
             </div>
             <div id="endless-screen" className="endless-walkthrough">
               <figure>
-                <div className="endless-capture-stage" data-appearance={mode}>
+                <div className={styles.capture} data-appearance={mode}>
                   <motion.div className="endless-device" key={source} initial={reducedMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .25 }}>
                     <Image src={source} loading="eager" alt={screen.alt} width={width} height={height} sizes="(max-width: 767px) 240px, 290px" />
                   </motion.div>
@@ -111,12 +121,12 @@ export default function EndlessActivityCaseStudy() {
               <div className="endless-screen-copy" aria-live="polite" aria-atomic="true">
                 <h3>{screen.title}</h3>
                 <p>{largeText ? screen.accessible : screen.body}</p>
-                <p className="endless-caption">{device} · {mode === "light" ? "Light" : "Dark"} · {largeText ? "Accessibility XXXL" : "Standard text"}</p>
+                <p className={styles.caption}>{device} · {mode === "light" ? "Light" : "Dark"} · {largeText ? "Accessibility XXXL" : "Standard text"}</p>
               </div>
             </div>
           </section>
 
-          <section className="endless-prints pb-[var(--section-space)]" aria-labelledby="print-title">
+          <section className={styles.prints} aria-labelledby="print-title">
             <div>
               <h2 id="print-title" className="section-heading">Find the coffee cups again</h2>
               <p>The original Saved list relied on titles and small category icons. I wanted someone who remembered the red tablecloth and two cups to find the coffee invitation without remembering its title.</p>

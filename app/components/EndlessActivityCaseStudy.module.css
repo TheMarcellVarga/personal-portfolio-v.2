@@ -1,0 +1,81 @@
+.toolbar, .settings, .appearance, .stages {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .6rem 1rem;
+  font-size: .9375rem;
+  font-weight: 500;
+  border-radius: .85rem;
+  background: rgb(255 255 255 / .72);
+  color: var(--color-custom-blue);
+  cursor: pointer;
+}
+
+.toolbar button:hover { background: white; }
+.toolbar button[aria-pressed="true"] { background: var(--color-custom-blue); color: white; }
+.toolbar button:focus-visible { outline: 2px solid var(--title-accent); outline-offset: 2px; }
+
+.appearance {
+  gap: .125rem;
+  padding: .2rem;
+  background: rgb(7 23 38 / .07);
+  border-radius: 1rem;
+}
+
+.appearance button[aria-pressed="false"] { background: transparent; }
+.appearance button:hover { box-shadow: inset 0 0 0 1px currentColor; }
+
+.capture {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  border-radius: var(--panel-radius);
+  background: rgb(17 27 40 / .045);
+}
+
+.capture[data-appearance="dark"] { background: var(--panel-background); }
+p.caption { font-size: .875rem; }
+
+.prints {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-bottom: var(--section-space);
+}
+
+.story h2 { font-size: clamp(2rem, 5vw, 4rem); line-height: 1.04; }
+.prints p { margin-top: 1.25rem; color: var(--case-muted); line-height: 1.75; }
+.prints img { width: 100%; height: auto; border-radius: var(--panel-radius); }
+
+@media (max-width: 767px) {
+  .prints { grid-template-columns: minmax(0, 1fr); }
+  .capture { padding: 1.5rem 1rem; }
+  .capture > div { width: min(100%, 15rem); }
+  .toolbar button { flex: 1; font-size: .875rem; padding-inline: .35rem; }
+  .stages, .settings { width: 100%; }
+  .appearance { flex: 1.55; }
+}
+
+@media (max-width: 479px) {
+  .stages { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 369px) {
+  .toolbar button svg { display: none; }
+}

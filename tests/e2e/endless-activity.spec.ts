@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-for (const width of [1440, 390, 320]) {
+for (const width of [1440, 768, 390, 320]) {
   test(`Endless Activity walkthrough and evidence work at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -9,6 +9,13 @@ for (const width of [1440, 390, 320]) {
     await expect(page.locator('[data-case-study-status="endless-activity"]')).toHaveText("Native iOS build");
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /december-2026\/cover\.jpg$/);
     const stages = page.getByRole("group", { name: "Endless Activity walkthrough stages" });
+    const appearanceGroup = page.getByRole("group", { name: "Simulator appearance" });
+    await expect(appearanceGroup).toHaveCSS("display", "flex");
+    await expect(appearanceGroup.getByRole("button").first()).toHaveCSS("min-height", "44px");
+    const prints = page.locator('section[aria-labelledby="print-title"]');
+    await expect(prints).toHaveCSS("display", "grid");
+    const columns = await prints.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+    expect(columns).toBe(width >= 768 ? 2 : 1);
     for (const [label, file] of [["Discover", "01-discover"], ["Details", "02-activity-detail"], ["Saved", "03-saved"], ["Preferences", "04-preferences"]]) {
       const button = stages.getByRole("button", { name: label, exact: true });
       await button.focus();
@@ -19,18 +26,20 @@ for (const width of [1440, 390, 320]) {
       await expect(capture).toHaveAttribute("src", new RegExp(`light.*${file}.*png`));
       await expect.poll(() => capture.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
       const appearance = page.getByRole("group", { name: "Simulator appearance" });
-      const size = page.getByRole("checkbox", { name: "Largest text" });
+      const size = page.getByRole("button", { name: "Largest text" });
       await appearance.getByRole("button", { name: "Dark" }).click();
       await expect(capture).toHaveAttribute("src", new RegExp(`dark.*${file}.*png`));
       await expect.poll(() => capture.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
       await expect(page.getByText(/iPhone 18 Pro Max · Dark · Standard text/)).toBeVisible();
-      await size.check();
+      await size.click();
+      await expect(size).toHaveAttribute("aria-pressed", "true");
       await expect(capture).toHaveAttribute("src", /dark.*accessibility.*png/);
       await expect.poll(() => capture.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
       await appearance.getByRole("button", { name: "Light" }).click();
       await expect(capture).toHaveAttribute("src", /light.*accessibility.*png/);
       await expect.poll(() => capture.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
-      await size.uncheck();
+      await size.click();
+      await expect(size).toHaveAttribute("aria-pressed", "false");
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
     }
     const video = page.getByLabel("Endless Activity 24-second screen walkthrough");
