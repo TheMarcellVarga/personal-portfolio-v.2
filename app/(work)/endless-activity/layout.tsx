@@ -3,7 +3,7 @@ import { siteName } from "../../seo";
 
 const title = "Endless Activity Case Study";
 const description =
-  "A Marcell Varga case study for a local-first native iOS activity deck, covering product restraint, gesture UX, deterministic ranking, persistence, accessibility, and dated simulator verification.";
+  "How Marcell Varga designed and built an offline SwiftUI deck of 50 illustrated ideas, with a shared time filter, accessible swipes and local saves.";
 
 export const metadata: Metadata = {
   title,
@@ -19,10 +19,10 @@ export const metadata: Metadata = {
     type: "article",
     images: [
       {
-        url: "/images/endless-activity/discover-november-2026.png",
-        width: 1170,
-        height: 2532,
-        alt: "Endless Activity native iOS Discover deck with visible Skip and Save controls",
+        url: "/images/endless-activity/december-2026/cover.jpg",
+        width: 2440,
+        height: 1300,
+        alt: "Endless Activity cards for tea tasting, a photo walk and a sunset walk",
       },
     ],
   },

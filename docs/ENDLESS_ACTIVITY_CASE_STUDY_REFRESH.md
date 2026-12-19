@@ -93,3 +93,28 @@ Sources: the sibling `endless-activity` checkout's
   stage was inspected in the in-app browser; desktop/mobile page captures were
   generated for visual review.
 - This is a local source update. No commit, push, or deployment was performed.
+
+## December illustrated deck
+
+The 19 December 2026 refresh follows a coffee invitation through Discover,
+Details and Saved. The versioned media directory contains sixteen original
+simulator captures from the native repository at bc8af56. The appearance
+switch compares iPhone 17e in light mode with iPhone 18 Pro Max in dark mode.
+Each stage also shows its accessibility XXXL layout. These are separate
+sessions, so the activity can change between captures.
+
+The social image uses the illustrated card composition. The coffee print is
+the bundled activity artwork. The silent 24-second tour uses six four-second
+frames with English WebVTT captions. The iPhone 17e sequence shows Discover,
+Details, the steps after scrolling, Saved and Preferences. It ends on the
+dark iPhone 18 Pro Max deck. Earlier media URLs remain intact.
+
+Native verification covered 19 unit tests and 13 UI tests on each simulator.
+The subsequent large-text adjustments had targeted reruns on both phones.
+See the [native test record](../../endless-activity/docs/TESTING_STRATEGY.md#illustrated-deck-verification).
+
+The staged portfolio export passed Node 22.13.1 lint and production build
+with `npm run check`. Eight scoped Chromium tests passed, including stage
+and appearance selection, large text, image loading, metadata, tour duration,
+six captions, project recommendations and private-link checks. Axe WCAG A/AA
+found no violations in the tested walkthrough at 1440, 390 and 320 pixels.

@@ -179,13 +179,13 @@ export const caseStudies: Record<CaseStudyRecord["id"], CaseStudyRecord> = {
     decisions: [
       "Opened directly into a tactile card deck and made save and skip available as both gestures and visible controls.",
       "Separated the catalog, pure ranking, persistence, and presentation state. Mutations read the latest stored state so a delayed swipe or stale Preferences screen cannot overwrite newer saves or filters.",
-      "Used practical constraints and saved-category signals instead of opaque personalization or generated content.",
+      "Paired 50 curated ideas with bundled prints and shared one time limit between Discover and Preferences.",
       "Kept the version-one loop local and deterministic, with compact filters, explicit empty-deck recovery, and a cancellable history-reset alert.",
     ],
     verification: [
-      "Fifty bundled activities pass unique ID, unique title, schema, tagging, step-count, and content-quality validation.",
-      "Seventeen unit tests and twelve UI tests passed on 5 November 2026 on iPhone 17e, covering catalog validation, ranking, persistence, swipes, details, filters, reset confirmation, Saved, and immediate relaunch state.",
-      "Four iPhone 17 Pro Max dark-mode checks passed. After the metadata layout correction, the two screen and accessibility XXXL checks passed again on each phone; current captures were visually reviewed.",
+      "On 19 December 2026, 19 unit tests and 13 UI tests passed on each simulator running iOS 27.3. I tested iPhone 17e in light mode and iPhone 18 Pro Max in dark mode.",
+      "The tests loaded 50 activity prints and two empty states, checked the shared duration in both directions, and verified saves across relaunch.",
+      "I reran the screen and accessibility XXXL checks after fixing the heading layouts. In Device Hub I also invoked Show details, Save and Skip through the card’s accessibility actions.",
     ],
     limitations: [
       "The project is a polished local MVP and portfolio proof point, not an App Store release or evidence of real-world retention or recommendation quality.",

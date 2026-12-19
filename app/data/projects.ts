@@ -142,12 +142,12 @@ export const projects: Project[] = [
     subTitle: "A native iOS activity deck for the moment between plans",
     date: "2026",
     description:
-      "A local-first SwiftUI product that turns boredom into a quick, realistic choice through a curated swipe deck and practical filters.",
+      "An offline SwiftUI deck with 50 illustrated ideas. Choose how much time you have, then swipe to save or skip.",
     highlight:
-      "A focused solo discovery loop with compact native filters, durable local saves, accessible actions, and verified small- and large-iPhone layouts.",
+      "Each print follows its activity into Saved. At the largest text size, the title comes first and the actions stay in reach.",
     skills: ["SwiftUI", "Swift", "iOS", "Accessibility"],
     link: "/endless-activity",
-    image: "/images/endless-activity/discover-november-2026.png",
+    image: "/images/endless-activity/december-2026/light/01-discover.png",
     category: "Native iOS product craft",
     backgroundClass:
       "bg-[radial-gradient(circle_at_top_right,_rgba(255,91,82,0.34),_transparent_30%),linear-gradient(160deg,_#111820_0%,_#202a35_48%,_#f4eee8_100%)]",

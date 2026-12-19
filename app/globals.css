@@ -908,6 +908,18 @@
 .endless-screen-copy { max-width: 29rem; }
 .endless-case .endless-screen-copy h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .endless-screen-copy > p { margin-top: 1.25rem; color: var(--case-muted); line-height: 1.8; }
+.endless-case .aperture-selector { margin-bottom: .75rem; }
+.endless-settings, .endless-settings > div, .endless-settings label { display: flex; align-items: center; gap: .65rem; }
+.endless-settings { flex-wrap: wrap; gap: .25rem 1.5rem; margin-bottom: 1.5rem; font-size: .95rem; }
+.endless-settings label, .endless-settings button { cursor: pointer; min-height: 44px; }
+.endless-settings input { width: 1.1rem; height: 1.1rem; accent-color: var(--title-accent); }
+.endless-settings button { padding: .5rem .25rem; border-bottom: 2px solid transparent; color: var(--case-muted); }
+.endless-settings button:is(:hover, [aria-pressed="true"]) { color: var(--title-accent); border-color: currentColor; }
+.endless-capture-stage[data-appearance="dark"] { background: var(--panel-background, #071726); }
+.endless-screen-copy > .endless-caption { font-size: .875rem; }
+.endless-prints { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); }
+.endless-prints p { margin-top: 1.25rem; color: var(--case-muted); line-height: 1.75; }
+.endless-prints img { width: 100%; height: auto; border-radius: var(--panel-radius); }
 .endless-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
 .endless-video-stage { display: flex; justify-content: center; padding: 2rem; }
 .endless-video-stage video { display: block; max-width: 100%; width: auto; height: 32rem; border-radius: 1rem; background: #12171d; }
@@ -917,7 +929,7 @@
   .endless-hero-stage { padding: 2rem 1rem; }
   .endless-device-0, .endless-device-2 { display: none; }
   .endless-device-1 { width: min(100%, 15rem); }
-  .endless-walkthrough, .endless-demo { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .endless-walkthrough, .endless-demo, .endless-prints { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .endless-capture-stage { padding: 1.5rem 1rem; }
   .endless-capture-stage .endless-device { width: min(100%, 15rem); }
   .endless-video-stage { padding: 1.5rem 1rem; }
